@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Vue Bits is the official Vue port of React Bits: a public-source collection of 217 animated components and backgrounds, spanning text effects, cursors, carousels, micro-interactions and shader backgrounds. Each one is a TypeScript .vue file using the Composition API, added with the shadcn or jsrepo CLI, or copied by hand.",
+		"It fits when you want to add motion to a Vue or Nuxt site without depending on a wrapper library: the code lives in your project and you tweak it however you like."
+	],
+	"uses": [
+		"Placing an animated shader background behind the hero of a Nuxt landing page.",
+		"Animating a page's headings with text effects that appear on scroll.",
+		"Asking Claude Code or Cursor to add components through the shadcn MCP server."
+	],
+	"caveats": [
+		"The license is MIT with the Commons Clause: you can use the components in commercial projects, but not sell or redistribute the components themselves, not even inside templates.",
+		"Many effects depend on libraries like GSAP or Three.js, which get added to your project.",
+		"The blocks, sections and templates in React Bits Pro have no Vue version."
+	],
+	"pricingNote": "Free for personal and commercial use under the MIT + Commons Clause license.",
+	"idealFor": "Vue 3 or Nuxt projects that want eye-catching animations ready to use."
+}

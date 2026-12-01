@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"FeralUI is a collection of React and TypeScript components with physics-based animation: a cord that hangs and gets pulled to switch the theme, a claw-machine captcha, a jelly mascot or a coat of fur you can pet. Each component has its own page with a demo, controls to tune the physics and the props table; the ones published on npm install with a single command.",
+		"The site also gathers demos and tools, such as a gradient builder. It fits when you want an interaction with personality in a specific spot of the interface, not a full component library."
+	],
+	"uses": [
+		"Switching between light and dark mode with PullCord, a cord hanging from the edge of the screen.",
+		"Replacing a dull captcha with a claw-machine one using playcaptcha on a sign-up form.",
+		"Giving the log-out modal some character with the feral-blob mascot."
+	],
+	"caveats": [
+		"Only some components are published on npm under the MIT license; the rest of the demos are shown as work and can’t be copied.",
+		"It uses no design system: each component ships its own CSS and animation, so you have to adapt it to your style.",
+		"They are animation experiments; test them in your project before using them in production."
+	],
+	"pricingNote": "npm components are free under the MIT license; a one-time Premium payment unlocks library extras, Figma files and Pro features in the gradient builder.",
+	"idealFor": "React projects looking for playful, physics-driven micro-interactions."
+}

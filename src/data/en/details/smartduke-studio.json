@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"SmartDuke Studio sells full-site Next.js templates built around motion: heroes that scrub through a video as you scroll, particle engines and 3D scenes. They are made with GSAP, Lenis and Three.js, and each one also comes with the Claude Code prompt that builds its opening section. It also offers Shopify themes and sections.",
+		"It makes sense when you need an eye-catching landing page and would rather start from a tested project than build the animation choreography from scratch."
+	],
+	"uses": [
+		"Launching a product landing page with a video hero that advances as the visitor scrolls.",
+		"Handing a client a site with Three.js 3D scenes without coding the scene from scratch.",
+		"Learning how GSAP, SplitText and Lenis fit together by reading the code of a real template."
+	],
+	"caveats": [
+		"The photos, videos and models in the demos are placeholders only: replace them with your own or properly licensed media before going live.",
+		"A single template covers one project; more sites need another license or full access.",
+		"A free account only gets the prompts, capped at two a day; the full code is paid."
+	],
+	"pricingNote": "Free prompts with an account; each template costs 19 USD and full access is a 249 USD one-time payment.",
+	"idealFor": "Freelancers and studios delivering animation-heavy landing pages."
+}

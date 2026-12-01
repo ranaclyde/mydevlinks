@@ -1,0 +1,17 @@
+{
+	"whatIs": [
+		"MESH is a mesh gradient generator that runs in the browser with WebGL shaders. You work in two steps: first you place the points that set the colors, then you drag the output points to warp the result. The final gradient downloads as a 2000 × 2000 pixel PNG image.",
+		"It fits when you want a soft, organic color background for a header or a card, and a CSS linear or radial gradient falls short."
+	],
+	"uses": [
+		"Generating the hero section background of a landing page with brand colors.",
+		"Creating cover images for blog posts that share one palette.",
+		"Starting from a gradient in the gallery and tweaking it instead of starting from scratch."
+	],
+	"caveats": [
+		"It only exports a PNG image; it doesn’t produce CSS or SVG code, so the background weighs as much as any image.",
+		"It is driven by the mouse (click to add points and Shift + click to remove them), which makes it harder on touch screens."
+	],
+	"pricingNote": "Free, no account needed.",
+	"idealFor": "Designers and developers who need organic gradient backgrounds."
+}

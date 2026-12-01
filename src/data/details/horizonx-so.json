@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"HorizonX es una biblioteca de pago con UI kits, componentes, secciones, plantillas, iconos, modelos 3D y mockups. Cada pieza se descarga como archivo de Figma o como código, y suma editores en el navegador para ajustar componentes interactivos, texturas, shaders y cursores antes de exportarlos.",
+		"Conviene si diseñas y maquetas sitios con frecuencia y prefieres pagar una cuota mensual por un catálogo grande antes que comprar plantillas sueltas. También ofrece un servidor MCP para que un agente de código busque en la biblioteca."
+	],
+	"uses": [
+		"Bajar una plantilla de landing en Figma y adaptarla a la marca de un cliente.",
+		"Configurar un efecto de shader o de textura en el editor y copiar el código a la web.",
+		"Pedirle a un agente de código, vía MCP, que traiga un componente de la biblioteca al proyecto."
+	],
+	"caveats": [
+		"No hay plan gratis ni compras sueltas: todo pasa por una suscripción mensual o anual.",
+		"Cada plan limita las descargas: Starter permite 5 descargas premium al mes y 10 estándar al día.",
+		"El formato del código cambia según el producto, así que revisa en cada ficha qué framework entrega."
+	],
+	"pricing": "paid",
+	"pricingNote": "Suscripción desde 24,99 USD al mes (Starter) hasta 99,99 USD (Max), con licencia comercial incluida.",
+	"pricingUrl": "https://horizonx.so/pricing",
+	"idealFor": "Freelancers y agencias que maquetan sitios a menudo y quieren un catálogo amplio.",
+	"reviewedAt": "2026-12-01",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-01"
+}

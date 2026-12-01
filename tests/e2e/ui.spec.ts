@@ -345,7 +345,7 @@ test('al quitar un filtro el foco no cae en body', async ({ page, isMobile }) =>
 test('una opción en 0 marcada se puede desmarcar', async ({ page, isMobile }) => {
 	await openFilters(page, isMobile);
 	await pick(page.getByRole('checkbox', { name: /^React\s/ }));
-	await page.getByRole('searchbox', { name: 'Buscar' }).fill('zzzz');
+	await page.getByRole('searchbox', { name: 'Buscar' }).fill('xqxqxq');
 
 	await expect(count(page)).toHaveText('0');
 	await expect(page.getByRole('checkbox', { name: /^React\s/ })).toBeEnabled();

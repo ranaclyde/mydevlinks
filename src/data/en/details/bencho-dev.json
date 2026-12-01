@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Bencho gathers 191 React blocks built around interaction: buttons that react when pressed, elements you drag or swipe, loaders, toasts and more striking controls. Each block can be tuned live on its page and copied as a component file plus its stylesheet, with no package to install.",
+		"It adds interface sounds generated with the Web Audio API and a button that copies the block with instructions for pasting it into Claude Code, Cursor or Codex."
+	],
+	"uses": [
+		"Give a like or payment button an animation and a sound that confirm the action.",
+		"Add a drag or swipe control to a prototype without coding the physics by hand.",
+		"Hand a block to a coding agent so it wires it into a Next.js project."
+	],
+	"caveats": [
+		"Blocks are written for React 19 and most of them use framer-motion and lucide-react.",
+		"The free version includes 43 blocks and 30 sounds under the MIT license; the rest and the MCP server require Pro.",
+		"The Pro license is personal and does not allow redistributing the blocks inside a UI kit or template."
+	],
+	"pricingNote": "Free blocks under the MIT license; Pro costs €99 a year and there is a one-time lifetime option.",
+	"idealFor": "React developers who want polished micro-interactions ready to paste."
+}

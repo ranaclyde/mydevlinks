@@ -1,0 +1,22 @@
+{
+	"whatIs": [
+		"ls.graphics es una biblioteca de mockups de dispositivos, impresos y marca, junto con ilustraciones y fondos abstractos. Los archivos fuente vienen en Figma, Photoshop y Sketch, y además tiene editores en el navegador: uno de mockups estáticos, otro de mockups en video y un estudio 3D para armar escenas con varios dispositivos.",
+		"Conviene cuando necesitas presentar el diseño de una app o un sitio con un acabado profesional y no quieres modelar los dispositivos tú mismo."
+	],
+	"uses": [
+		"Mostrar las pantallas de una app en un iPhone o un MacBook para la portada de un portafolio.",
+		"Generar un video corto con la interfaz dentro de un dispositivo para anunciar un lanzamiento.",
+		"Preparar las imágenes de una landing o de una tienda de apps sin abrir Photoshop."
+	],
+	"caveats": [
+		"Para bajar los mockups gratis hay que iniciar sesión.",
+		"Los editores en video, el estudio 3D y la mayoría de los archivos fuente requieren suscripción, y el plan más barato solo cubre el editor estático.",
+		"La licencia permite proyectos propios y de clientes, pero prohíbe revender o redistribuir los archivos."
+	],
+	"pricing": "freemium",
+	"pricingNote": "Más de 300 mockups gratis con cuenta; la suscripción mensual o anual abre el catálogo completo y los editores.",
+	"pricingUrl": "https://www.ls.graphics/unlimited-access",
+	"idealFor": "Diseñadores y developers que presentan apps y sitios en portafolios o lanzamientos.",
+	"reviewedAt": "2026-12-01",
+	"reviewedByAuthor": false
+}

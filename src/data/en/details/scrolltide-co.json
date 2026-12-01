@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Scrolltide is a library of website templates with scroll-driven animations, along with components, sections, UI screens and shader backgrounds. Each template comes with a prompt to paste into an AI tool such as Claude, Cursor or v0, which builds the site in Next.js, and the plans also include the source code in case you would rather skip generation.",
+		"It fits when you want a landing page with motion that does not look mass-produced and would rather start from something tested than write the prompt from scratch."
+	],
+	"uses": [
+		"Generating the animated hero of a product landing page by pasting a prompt into Cursor or Claude.",
+		"Adding a shader background to a portfolio homepage.",
+		"Building a client website from a template, within what the license allows."
+	],
+	"caveats": [
+		"Only 8 templates are free; the rest of the library requires a plan.",
+		"The monthly plan caps new premium templates per week and leaves out the 3D templates, shaders, UI screens and the MCP.",
+		"The license covers personal and client projects, but you cannot resell the templates or prompts, and purchases are non-refundable."
+	],
+	"pricingNote": "8 free templates; the rest requires a monthly, yearly or one-time plan, with prices that vary by region.",
+	"idealFor": "People building landing pages with AI who want polished scroll animations."
+}

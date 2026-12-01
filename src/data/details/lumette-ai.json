@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"Lumette vende kits de sitios web completos con escenas 3D que avanzan con el scroll. Cada kit trae el proyecto entero en Vite, React, TypeScript, Tailwind y three.js, los modelos 3D y guías para cambiarle la marca, incluido un prompt para adaptarlo con IA.",
+		"Además ofrece bloques sueltos para sitios de clientes, como calculadoras de presupuesto, comparadores de antes y después o mapas de cobertura. Cada bloque es un único archivo HTML acompañado del prompt que lo genera en Claude, ChatGPT o Cursor."
+	],
+	"uses": [
+		"Entregar el sitio de una marca de producto con una escena 3D protagonista, partiendo de un kit y cambiando la marca.",
+		"Sumar una calculadora de presupuesto o un mapa de cobertura al sitio de un negocio local con un bloque listo.",
+		"Ver cómo se resuelve una escena 3D guiada por el scroll con three.js y shaders en un proyecto real."
+	],
+	"caveats": [
+		"Los kits piden Node.js 20 o superior para correr el proyecto.",
+		"La licencia es para una sola persona y prohíbe revender o redistribuir los kits o sus modelos como plantilla.",
+		"Una vez descargado un kit no hay reembolso."
+	],
+	"pricing": "freemium",
+	"pricingNote": "Dos kits y 13 bloques gratis con cuenta; el resto se compra por kit, por suscripción anual o de por vida.",
+	"pricingUrl": "https://lumette.ai/pricing",
+	"idealFor": "Diseñadores y agencias que hacen sitios para clientes con 3D.",
+	"reviewedAt": "2026-12-01",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-01"
+}

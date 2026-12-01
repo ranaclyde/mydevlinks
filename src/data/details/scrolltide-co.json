@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"Scrolltide es una biblioteca de plantillas de sitios con animaciones ligadas al scroll, junto con componentes, secciones, pantallas de interfaz y fondos con shaders. Cada plantilla trae un prompt para pegar en una herramienta de IA como Claude, Cursor o v0, que genera el sitio en Next.js, y los planes incluyen además el código fuente por si prefieres saltarte la generación.",
+		"Conviene cuando quieres una landing con movimiento que no parezca hecha en serie y prefieres partir de algo probado en vez de escribir el prompt desde cero."
+	],
+	"uses": [
+		"Generar el hero animado de la landing de un producto pegando un prompt en Cursor o Claude.",
+		"Sumar un fondo con shader a la portada de un portafolio.",
+		"Armar la web de un cliente a partir de una plantilla, dentro de lo que permite la licencia."
+	],
+	"caveats": [
+		"Solo 8 plantillas son gratis; el resto de la biblioteca requiere un plan.",
+		"El plan mensual limita las plantillas premium nuevas por semana y deja fuera las plantillas 3D, los shaders, las pantallas de interfaz y el MCP.",
+		"La licencia permite usarlas en proyectos propios y de clientes, pero no revender las plantillas ni los prompts, y las compras no tienen reembolso."
+	],
+	"pricing": "freemium",
+	"pricingNote": "8 plantillas gratis; el resto requiere un plan mensual, anual o de pago único, con precios que varían según la región.",
+	"pricingUrl": "https://www.scrolltide.co/pricing",
+	"idealFor": "Quien construye landings con IA y quiere animaciones de scroll cuidadas.",
+	"reviewedAt": "2026-12-01",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-01"
+}
