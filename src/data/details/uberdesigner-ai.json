@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"uberdesigner es una biblioteca de plantillas de sitios, interfaces y secciones pensada para agentes de código como Claude Code, Codex o Cursor. Cada plantilla se entrega de tres formas: un prompt para que el agente la reconstruya, un proyecto de Vite y React listo para arrancar y el archivo de Figma.",
+		"También tiene un servidor MCP: lo conectas una vez y le pides al agente una plantilla por nombre o le describes lo que quieres construir, y él la trae y la adapta a tu contenido."
+	],
+	"uses": [
+		"Pedirle a Claude Code una landing a partir de una plantilla concreta, con el MCP conectado, sin copiar prompts a mano.",
+		"Arrancar un proyecto de Vite y React con un diseño ya resuelto y cambiar solo textos e imágenes.",
+		"Revisar en Figma el diseño de una plantilla antes de adaptarla con el cliente."
+	],
+	"caveats": [
+		"La cuenta gratis permite tres prompts al día y solo para uso personal; el trabajo comercial o para clientes pide un plan pago.",
+		"Los proyectos de React y los archivos de Figma son exclusivos de los planes pagos.",
+		"Las plantillas, prompts y archivos no se pueden revender ni compartir, aunque tengas plan pago."
+	],
+	"pricing": "freemium",
+	"pricingNote": "Cuenta gratis con tres prompts diarios; planes de 23 USD al mes o 199 USD al año, con precio según el país.",
+	"pricingUrl": "https://uberdesigner.ai/pricing",
+	"idealFor": "Quienes construyen sitios con agentes de IA y quieren partir de un diseño cuidado.",
+	"reviewedAt": "2026-12-01",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-01"
+}

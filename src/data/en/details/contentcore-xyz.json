@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"ContentCore is an in-browser editor for making images and videos with 3D elements. It has four tools: device mockups where you drop in an image or a video, motion templates, 3D icons and shapes, and 3D text and logos. You pick the format (vertical, horizontal or square) and export an image up to 4K or a video.",
+		"It fits when you want visuals to present a product without installing 3D or video editing software."
+	],
+	"uses": [
+		"Placing an app screenshot or video inside a 3D iPhone for a launch post.",
+		"Animating a screen with a motion template for a landing page header.",
+		"Creating a 3D title or logo for a project’s cover image."
+	],
+	"caveats": [
+		"The free plan requires signing up and only allows non-commercial use of what you create.",
+		"Using the pieces in a commercial project requires the Commercial subscription; what you create while it is active stays licensed even if you cancel later.",
+		"It delivers images and videos, not code: the result goes into a website like any other media file."
+	],
+	"pricingNote": "Free with a non-commercial license after signing up; the commercial license is paid monthly or yearly.",
+	"idealFor": "People who need 3D mockups and visuals to present a product without knowing 3D."
+}

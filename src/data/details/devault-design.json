@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"Devault reúne capturas de interfaces de sitios y apps, ordenadas por tipo de página y por categoría, junto con flujos completos como onboarding o checkout, campañas de correo, recursos visuales como degradados y una biblioteca de archivos DESIGN.md con tokens de diseño. Todo se puede buscar y filtrar, y suma un plugin para Figma y un servidor MCP para editores con IA.",
+		"Conviene cuando necesitas ver cómo resolvieron otros productos una pantalla concreta antes de diseñarla o maquetarla."
+	],
+	"uses": [
+		"Revisar cómo otros productos arman su página de precios o de registro antes de maquetar la tuya.",
+		"Recorrer un flujo de onboarding completo, pantalla por pantalla, para planificar el de tu app.",
+		"Pasar un sitio o un correo HTML a un diseño editable en Figma con su plugin."
+	],
+	"caveats": [
+		"El plan gratis da acceso a unos 1.300 diseños; el resto de la biblioteca, el servidor MCP, las descargas en HD y los tableros requieren Pro.",
+		"No todo son productos reales: la sección Exclusive Design reúne conceptos originales.",
+		"Las capturas muestran el diseño, no el código: sirven como referencia, no para copiar componentes."
+	],
+	"pricing": "freemium",
+	"pricingNote": "Plan gratis con una parte de la biblioteca; Pro cuesta 9 USD al mes con pago anual (108 USD al año).",
+	"pricingUrl": "https://devault.design/pricing",
+	"idealFor": "Diseñadores y developers que buscan referencias de interfaces reales.",
+	"reviewedAt": "2026-12-01",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-01"
+}

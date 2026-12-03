@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"on.design is a community where designers and studios post their projects: logos and brand identities, websites, interfaces and motion pieces. The feed can be sorted by popular or recent and filtered by tags such as UI, Branding or Web Design, and every project links to its creator's profile.",
+		"It also has a directory of designers available for commissions, whom you can send a brief directly."
+	],
+	"uses": [
+		"Looking for logo and identity ideas before defining a project's brand.",
+		"Browsing website designs under the Web Design tag before building a homepage.",
+		"Finding a designer available for a commission and sending them a brief from their profile."
+	],
+	"caveats": [
+		"For now, access is by invitation from other members.",
+		"Without an account you only see part of the feed.",
+		"Brand and logo work dominates; there are fewer product interfaces than in galleries focused on UI."
+	],
+	"pricingNote": "Browsing costs nothing; the terms provide for paid subscription features, with prices shown before checkout.",
+	"idealFor": "People looking for branding and web design references, or a designer for a commission."
+}

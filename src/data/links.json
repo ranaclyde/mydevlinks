@@ -3177,5 +3177,264 @@
 		"verified": true,
 		"private": false,
 		"logo": "/logos/stickitupx-com.svg"
+	},
+	{
+		"id": "horizonx-so",
+		"name": "HorizonX",
+		"url": "https://horizonx.so/",
+		"description": "Biblioteca por suscripción de UI kits, componentes y plantillas en Figma y código.",
+		"category": "components",
+		"tech": [
+			"Figma"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/horizonx-so.svg"
+	},
+	{
+		"id": "bencho-dev",
+		"name": "Bencho",
+		"url": "https://bencho.dev/",
+		"description": "Componentes interactivos y microinteracciones en React, con sonidos de interfaz.",
+		"category": "components",
+		"tech": [
+			"React"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/bencho-dev.svg"
+	},
+	{
+		"id": "transitions-dev",
+		"name": "Transitions.dev",
+		"url": "https://transitions.dev/",
+		"description": "Transiciones de interfaz listas para copiar, con skill para agentes de código.",
+		"category": "animation",
+		"tech": [
+			"CSS",
+			"React",
+			"TypeScript"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/transitions-dev.png"
+	},
+	{
+		"id": "boardui-com",
+		"name": "BoardUI",
+		"url": "https://www.boardui.com/",
+		"description": "Sistema de diseño en React y Tailwind para dashboards e interfaces de chat con IA.",
+		"category": "components",
+		"tech": [
+			"React",
+			"Tailwind"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/boardui-com.png"
+	},
+	{
+		"id": "obsidianui-dev",
+		"name": "ObsidianUI",
+		"url": "https://www.obsidianui.dev/",
+		"description": "Componentes animados para React y Tailwind que se instalan como código propio.",
+		"category": "components",
+		"tech": [
+			"React",
+			"Next.js",
+			"Tailwind",
+			"TypeScript"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/obsidianui-dev.png"
+	},
+	{
+		"id": "devault-design",
+		"name": "Devault",
+		"url": "https://devault.design/",
+		"description": "Biblioteca de capturas de interfaces, flujos y correos reales, con plugin para Figma.",
+		"category": "inspiration",
+		"tech": [],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/devault-design.png",
+		"tags": [
+			"websites",
+			"landing-pages",
+			"app-ui",
+			"design-systems"
+		]
+	},
+	{
+		"id": "scrolltide-co",
+		"name": "Scrolltide",
+		"url": "https://www.scrolltide.co/",
+		"description": "Plantillas y prompts para generar con IA sitios con animaciones al hacer scroll.",
+		"category": "ai-builders",
+		"tech": [
+			"React",
+			"Next.js",
+			"Tailwind"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/scrolltide-co.png"
+	},
+	{
+		"id": "on-design",
+		"name": "on.design",
+		"url": "https://on.design/",
+		"description": "Comunidad por invitación donde diseñadores publican branding, webs e interfaces.",
+		"category": "inspiration",
+		"tech": [],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/on-design.svg",
+		"tags": [
+			"branding",
+			"websites"
+		]
+	},
+	{
+		"id": "vue-bits-dev",
+		"name": "Vue Bits",
+		"url": "https://vue-bits.dev/",
+		"description": "Más de 200 componentes y fondos animados para Vue, que se copian a tu proyecto.",
+		"category": "components",
+		"tech": [
+			"Vue",
+			"Nuxt",
+			"TypeScript"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/vue-bits-dev.png"
+	},
+	{
+		"id": "ls-graphics",
+		"name": "ls.graphics",
+		"url": "https://www.ls.graphics/",
+		"description": "Mockups de dispositivos y marca en Figma, PSD y Sketch, con editores en el navegador.",
+		"category": "developer-tools",
+		"tech": [
+			"Figma"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/ls-graphics.svg"
+	},
+	{
+		"id": "contentcore-xyz",
+		"name": "ContentCore",
+		"url": "https://contentcore.xyz/",
+		"description": "Editor en el navegador de mockups 3D, iconos y textos 3D que exporta imágenes y videos.",
+		"category": "developer-tools",
+		"tech": [],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/contentcore-xyz.ico"
+	},
+	{
+		"id": "feralui-dev",
+		"name": "FeralUI",
+		"url": "https://feralui.dev/",
+		"description": "Componentes de React con física real: cuerdas, captchas, pelaje y efectos que se tocan.",
+		"category": "components",
+		"tech": [
+			"React",
+			"TypeScript"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/feralui-dev.svg"
+	},
+	{
+		"id": "dotmatrix-zzzzshawn-cloud",
+		"name": "Dot Matrix",
+		"url": "https://dotmatrix.zzzzshawn.cloud/",
+		"description": "Más de 55 loaders animados de matriz de puntos para React, instalables con el CLI de shadcn.",
+		"category": "components",
+		"tech": [
+			"React",
+			"TypeScript",
+			"Tailwind",
+			"shadcn/ui"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/dotmatrix-zzzzshawn-cloud.svg"
+	},
+	{
+		"id": "meshgradient-com",
+		"name": "MESH",
+		"url": "https://meshgradient.com/",
+		"description": "Crea degradados de malla con shaders WebGL deformando puntos de color y los exporta en PNG.",
+		"category": "generators",
+		"tech": [],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/meshgradient-com.svg"
+	},
+	{
+		"id": "smartduke-studio",
+		"name": "SmartDuke Studio",
+		"url": "https://smartduke.studio/",
+		"description": "Plantillas de Next.js con animaciones al hacer scroll, 3D y heroes en vídeo, más temas de Shopify.",
+		"category": "components",
+		"tech": [
+			"Next.js",
+			"React",
+			"TypeScript"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/smartduke-studio.png"
+	},
+	{
+		"id": "uberdesigner-ai",
+		"name": "uberdesigner",
+		"url": "https://uberdesigner.ai/",
+		"description": "Plantillas y componentes de diseñadores para tu agente de IA, como prompt, proyecto React o Figma.",
+		"category": "ai-builders",
+		"tech": [
+			"React",
+			"Figma"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/uberdesigner-ai.svg"
+	},
+	{
+		"id": "lumette-ai",
+		"name": "Lumette",
+		"url": "https://lumette.ai/",
+		"description": "Sitios completos con escenas 3D y código fuente en React, más bloques interactivos con su prompt.",
+		"category": "components",
+		"tech": [
+			"React",
+			"TypeScript",
+			"Tailwind"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/lumette-ai.svg"
 	}
 ]

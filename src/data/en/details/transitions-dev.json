@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Transitions.dev is a library of 48+ CSS UI transitions, with React and TypeScript variants: modals, dropdowns, panels, badges, toasts, loading states and effects for AI interfaces. You can copy each one from the site, install it from npm or have a coding agent apply it through a skill.",
+		"It also includes an AI component builder and Motion Agent, a tool that reviews your app’s code, scores its animations and proposes fixes as pull requests."
+	],
+	"uses": [
+		"Animate a modal or menu opening and closing without writing the keyframes from scratch.",
+		"Install the skill in Claude Code, Cursor or Codex so the agent applies consistent transitions.",
+		"Run npx transitions-agent on a project to find state changes that have no transition."
+	],
+	"caveats": [
+		"Several transitions, the React and TypeScript variants and the full skill are Pro only.",
+		"The builder’s free plan comes with 100 credits a month, about 5 components or edits.",
+		"The license allows commercial projects, but not redistributing the library as a product of your own."
+	],
+	"pricingNote": "Core library, skill and Motion Agent are free; Pro costs $12 a month and Business $59 for 5 seats.",
+	"idealFor": "Product teams that want to polish their interface motion with help from agents."
+}

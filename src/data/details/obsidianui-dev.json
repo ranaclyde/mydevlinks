@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"ObsidianUI es una librería de código abierto de componentes animados e interactivos para React, hecha con TypeScript, Tailwind CSS y Motion; algunos efectos usan además GSAP, canvas o WebGL. Cada pieza tiene vista previa y guía de uso, y se instala copiando su código fuente en tu proyecto, a mano o desde su registro compatible con la CLI de shadcn.",
+		"Conviene para sumar detalles con movimiento, como galerías, marquesinas o textos que se revelan, a una web en Next.js sin programar cada efecto."
+	],
+	"uses": [
+		"Agregar una marquesina arrastrable de logos o imágenes a la portada de un producto.",
+		"Montar un slider con parallax para la galería de un portafolio.",
+		"Partir de sus bloques de dashboard para la vista de estadísticas de un panel interno."
+	],
+	"caveats": [
+		"El catálogo todavía es chico, con una decena de componentes y un par de bloques, aunque suma piezas nuevas cada semana.",
+		"La instalación está pensada para proyectos Next.js con Tailwind; en otro entorno React tendrás que adaptar rutas y dependencias.",
+		"Algunos efectos dependen de Motion o GSAP, que se suman a las dependencias de tu proyecto."
+	],
+	"pricing": "free",
+	"pricingNote": "Código abierto con licencia MIT, sin cuenta ni planes de pago; se sostiene con patrocinios.",
+	"pricingUrl": "https://www.obsidianui.dev/terms",
+	"idealFor": "Proyectos con React y Tailwind que buscan efectos animados con código propio.",
+	"reviewedAt": "2026-12-01",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-01"
+}

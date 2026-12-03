@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"BoardUI es un sistema de diseño para React con 105 componentes, entre ellos 19 gráficos de datos, tablas, calendarios, barras laterales y piezas para interfaces de agentes, como el indicador de razonamiento o el compositor de mensajes. Se apoya en Tailwind CSS v4, React Aria y TanStack Table, y tiene su contraparte en Figma.",
+		"Se instala con su propia CLI (npx boardui@latest init y luego add con los componentes que necesites), que copia el código fuente al proyecto, o mediante un servidor MCP para agentes de código."
+	],
+	"uses": [
+		"Armar el panel de métricas de un SaaS con tablas filtrables y gráficos ya diseñados.",
+		"Construir la interfaz de un chat con IA con estados de carga, adjuntos y pasos del agente.",
+		"Partir de una plantilla de dashboard financiero o de calendario y adaptarla al producto."
+	],
+	"caveats": [
+		"Pide React 19 y Tailwind CSS v4; en proyectos con versiones anteriores hay que actualizar primero.",
+		"La versión gratis cubre los componentes básicos; los componentes, bloques y 10 plantillas Pro son de pago.",
+		"Las licencias Pro de 149 € y 199 € son para un solo usuario."
+	],
+	"pricing": "freemium",
+	"pricingNote": "Starter gratis con licencia MIT; Pro es un pago único desde 149 € y hay un plan de 349 € para 5 usuarios.",
+	"pricingUrl": "https://www.boardui.com/#pricing",
+	"idealFor": "Equipos que construyen dashboards o productos con IA sobre React y Tailwind.",
+	"reviewedAt": "2026-12-01",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-01"
+}

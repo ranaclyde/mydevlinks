@@ -862,5 +862,73 @@
 	{
 		"id": "stickitupx-com",
 		"description": "Open-source interactive stickers for React and Next.js: 3D vinyl, chrome badges and pixel art."
+	},
+	{
+		"id": "horizonx-so",
+		"description": "Subscription library of UI kits, components and templates in Figma and code."
+	},
+	{
+		"id": "bencho-dev",
+		"description": "Interactive React components and micro-interactions, with interface sounds."
+	},
+	{
+		"id": "transitions-dev",
+		"description": "Copy-ready UI transitions, with a skill for coding agents."
+	},
+	{
+		"id": "boardui-com",
+		"description": "React and Tailwind design system for dashboards and AI chat interfaces."
+	},
+	{
+		"id": "obsidianui-dev",
+		"description": "Animated React and Tailwind components you install as your own source code."
+	},
+	{
+		"id": "devault-design",
+		"description": "A library of real interfaces, user flows and emails, with a Figma plugin."
+	},
+	{
+		"id": "scrolltide-co",
+		"description": "Templates and prompts for generating scroll-animated websites with AI."
+	},
+	{
+		"id": "on-design",
+		"description": "An invite-only community where designers share branding, websites and interfaces."
+	},
+	{
+		"id": "vue-bits-dev",
+		"description": "Over 200 animated components and backgrounds for Vue, copied into your project."
+	},
+	{
+		"id": "ls-graphics",
+		"description": "Device and branding mockups in Figma, PSD and Sketch, with in-browser editors."
+	},
+	{
+		"id": "contentcore-xyz",
+		"description": "In-browser editor for 3D mockups, icons and text that exports images and videos."
+	},
+	{
+		"id": "feralui-dev",
+		"description": "React components with real physics: cords, captchas, fur and effects you can touch."
+	},
+	{
+		"id": "dotmatrix-zzzzshawn-cloud",
+		"description": "Over 55 animated dot-matrix loaders for React, installable with the shadcn CLI."
+	},
+	{
+		"id": "meshgradient-com",
+		"description": "Builds mesh gradients with WebGL shaders by warping color points, and exports them as PNG."
+	},
+	{
+		"id": "smartduke-studio",
+		"description": "Next.js templates with scroll-driven animation, 3D and video heroes, plus Shopify themes."
+	},
+	{
+		"id": "uberdesigner-ai",
+		"description": "Designer-made templates and components for your AI agent, as a prompt, a React project or a Figma file."
+	},
+	{
+		"id": "lumette-ai",
+		"description": "Complete websites with 3D scenes and React source code, plus interactive blocks with their prompt."
 	}
 ]

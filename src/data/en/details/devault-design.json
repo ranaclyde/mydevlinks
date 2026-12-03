@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Devault collects screenshots of website and app interfaces, sorted by page type and category, along with complete flows such as onboarding or checkout, email campaigns, visual assets like gradients, and a library of DESIGN.md files with design tokens. Everything is searchable and filterable, and it adds a Figma plugin and an MCP server for AI editors.",
+		"It fits when you need to see how other products solved a specific screen before you design or build it."
+	],
+	"uses": [
+		"Checking how other products lay out their pricing or sign-up page before building yours.",
+		"Walking through a full onboarding flow, screen by screen, to plan the one in your app.",
+		"Turning a website or an HTML email into an editable Figma design with its plugin."
+	],
+	"caveats": [
+		"The free plan covers about 1,300 designs; the rest of the library, the MCP server, HD downloads and boards require Pro.",
+		"Not everything comes from real products: the Exclusive Design section holds original concepts.",
+		"Screenshots show the design, not the code: they work as reference, not as components to copy."
+	],
+	"pricingNote": "Free plan with part of the library; Pro costs 9 USD per month billed yearly (108 USD per year).",
+	"idealFor": "Designers and developers looking for references from real interfaces."
+}

@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"uberdesigner is a library of website, interface and section templates built for coding agents such as Claude Code, Codex or Cursor. Each template comes three ways: a prompt the agent uses to rebuild it, a Vite and React project ready to start, and the Figma file.",
+		"It also has an MCP server: you connect it once, then ask the agent for a template by name or describe what you want to build, and it fetches the template and adapts it to your content."
+	],
+	"uses": [
+		"Asking Claude Code for a landing page based on a specific template, with the MCP connected, without copying prompts by hand.",
+		"Starting a Vite and React project with the design already done and changing only the copy and images.",
+		"Reviewing a template’s design in Figma before adapting it with a client."
+	],
+	"caveats": [
+		"The free account allows three prompts a day for personal use only; commercial or client work needs a paid plan.",
+		"The React projects and Figma files are only available on paid plans.",
+		"Templates, prompts and files cannot be resold or shared, even on a paid plan."
+	],
+	"pricingNote": "Free account with three prompts a day; plans at 23 USD a month or 199 USD a year, priced by country.",
+	"idealFor": "People building sites with AI agents who want to start from a polished design."
+}

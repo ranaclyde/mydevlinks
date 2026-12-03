@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"FeralUI es una colección de componentes de React y TypeScript con animación basada en física: un cordón que cuelga y se tira para cambiar el tema, un captcha con máquina de garra, una mascota de gelatina o un pelaje que se acaricia. Cada componente tiene su página con una demo, controles para ajustar la física y la tabla de props; los que se publican en npm se instalan con un solo comando.",
+		"El sitio también reúne demos y herramientas, como un generador de degradados. Conviene cuando quieres una interacción con personalidad en un punto concreto de la interfaz, no una librería completa de componentes."
+	],
+	"uses": [
+		"Cambiar entre modo claro y oscuro con PullCord, un cordón que cuelga del borde de la pantalla.",
+		"Reemplazar un captcha aburrido por uno de máquina de garra con playcaptcha en un formulario de registro.",
+		"Darle carácter al modal de cierre de sesión con la mascota de feral-blob."
+	],
+	"caveats": [
+		"Solo algunos componentes se publican en npm con licencia MIT; el resto de las demos se muestran como trabajo y no se pueden copiar.",
+		"No usa ningún sistema de diseño: cada componente trae su propio CSS y su propia animación, así que hay que adaptarlo a tu estilo.",
+		"Son experimentos de animación; pruébalos en tu proyecto antes de usarlos en producción."
+	],
+	"pricing": "freemium",
+	"pricingNote": "Componentes de npm gratis con licencia MIT; un pago único de Premium desbloquea extras de la biblioteca, archivos de Figma y funciones Pro del generador de degradados.",
+	"pricingUrl": "https://feralui.dev/library?premium",
+	"idealFor": "Proyectos de React que buscan microinteracciones juguetonas con física.",
+	"reviewedAt": "2026-12-01",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-01"
+}

@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"Dot Matrix es una colección de más de 55 indicadores de carga animados con estética de matriz de puntos, hechos con React, TypeScript y Tailwind. Se distribuye como un registro de shadcn: agregas @dotmatrix en components.json y traes cada loader con npx shadcn@latest add, así que el código queda en tu proyecto para editarlo.",
+		"Conviene cuando quieres estados de carga con más personalidad que un spinner, sin sumar una librería de componentes entera."
+	],
+	"uses": [
+		"Mostrar un loader pequeño dentro de un botón mientras se guarda un formulario.",
+		"Darle un estado de espera con identidad propia a la respuesta de un chat con IA.",
+		"Cambiar colores y velocidad de un loader para que combine con los tokens de tu diseño."
+	],
+	"caveats": [
+		"Supone un proyecto con React, Tailwind y components.json de shadcn; sin eso, hay que seguir la instalación manual y copiar los archivos base.",
+		"Los loaders dependen de una hoja dotmatrix-loader.css que hay que importar en los estilos globales.",
+		"La licencia es propia, no de código abierto estándar: permite usarlos en productos comerciales, pero no redistribuirlos ni venderlos como componentes sueltos o dentro de otra librería."
+	],
+	"pricing": "free",
+	"pricingNote": "Gratis, con licencia propia que permite el uso comercial; el autor acepta patrocinios en GitHub.",
+	"pricingUrl": "https://github.com/zzzzshawn/matrix/blob/main/LICENSE",
+	"idealFor": "Apps de React con shadcn/ui que quieren estados de carga distintos.",
+	"reviewedAt": "2026-12-01",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-01"
+}

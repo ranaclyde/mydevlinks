@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"HorizonX is a paid library of UI kits, components, sections, templates, icons, 3D models and mockups. Each piece downloads as a Figma file or as code, and in-browser editors let you tweak interactive components, textures, shaders and cursors before exporting them.",
+		"It makes sense if you design and build sites often and would rather pay a monthly fee for a large catalog than buy templates one by one. It also offers an MCP server so a coding agent can search the library."
+	],
+	"uses": [
+		"Download a landing page template in Figma and adapt it to a client’s brand.",
+		"Set up a shader or texture effect in the editor and copy the code into your site.",
+		"Ask a coding agent, through MCP, to pull a component from the library into your project."
+	],
+	"caveats": [
+		"There is no free plan and no one-off purchases: everything goes through a monthly or yearly subscription.",
+		"Each plan caps downloads: Starter allows 5 premium downloads a month and 10 standard ones a day.",
+		"The code format depends on the product, so check each page to see which framework it ships."
+	],
+	"pricingNote": "Subscription from $24.99 a month (Starter) to $99.99 (Max), with a commercial license included.",
+	"idealFor": "Freelancers and agencies who build sites often and want a broad catalog."
+}

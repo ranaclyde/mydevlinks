@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"on.design es una comunidad donde diseñadores y estudios publican sus proyectos: logos e identidades de marca, sitios web, interfaces y piezas con movimiento. El feed se ordena por lo más popular o lo más reciente y se filtra por etiquetas como UI, Branding o Web Design, y cada proyecto enlaza al perfil de quien lo hizo.",
+		"También tiene un directorio de diseñadores disponibles para encargos, a quienes se les envía un brief directamente."
+	],
+	"uses": [
+		"Buscar ideas de logotipos e identidad antes de definir la marca de un proyecto.",
+		"Revisar diseños de sitios web con la etiqueta Web Design antes de maquetar una portada.",
+		"Encontrar a un diseñador disponible para un encargo y enviarle un brief desde su perfil."
+	],
+	"caveats": [
+		"Por ahora el acceso es por invitación de otros miembros.",
+		"Sin cuenta solo ves una parte del feed.",
+		"Predominan los trabajos de marca y logotipos; hay menos interfaces de producto que en galerías dedicadas a UI."
+	],
+	"pricing": "freemium",
+	"pricingNote": "Explorar no tiene costo; los términos contemplan funciones de pago por suscripción, con precios que se muestran antes de pagar.",
+	"pricingUrl": "https://on.design/terms",
+	"idealFor": "Quien busca referencias de branding y diseño web, o un diseñador para un encargo.",
+	"reviewedAt": "2026-12-01",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-01"
+}

@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"Bencho reúne 191 bloques de React centrados en la interacción: botones que reaccionan al pulsarlos, elementos que se arrastran o deslizan, cargadores, toasts y controles más llamativos. Cada bloque se ajusta en vivo desde su página y se copia como un archivo de componente más su hoja de estilos, sin paquete que instalar.",
+		"Suma sonidos de interfaz generados con la Web Audio API y un botón que copia el bloque con instrucciones para pegarlo en Claude Code, Cursor o Codex."
+	],
+	"uses": [
+		"Darle a un botón de \"me gusta\" o de pago una animación y un sonido que confirmen la acción.",
+		"Sumar un control con arrastre o deslizamiento a un prototipo sin programar la física a mano.",
+		"Pasarle un bloque a un agente de código para que lo integre en un proyecto con Next.js."
+	],
+	"caveats": [
+		"Los bloques están escritos para React 19 y casi todos usan framer-motion y lucide-react.",
+		"La versión gratis incluye 43 bloques y 30 sonidos con licencia MIT; el resto y el servidor MCP piden Pro.",
+		"La licencia Pro es personal y no permite redistribuir los bloques dentro de un UI kit o una plantilla."
+	],
+	"pricing": "freemium",
+	"pricingNote": "Bloques gratis con licencia MIT; Pro cuesta 99 € al año y existe un pago único de por vida.",
+	"pricingUrl": "https://bencho.dev/pricing",
+	"idealFor": "Developers de React que quieren microinteracciones pulidas listas para pegar.",
+	"reviewedAt": "2026-12-01",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-01"
+}

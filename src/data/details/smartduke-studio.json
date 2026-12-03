@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"SmartDuke Studio vende plantillas de sitios completos en Next.js cuyo atractivo está en el movimiento: heroes que avanzan un vídeo con el scroll, motores de partículas y escenas 3D. Están hechas con GSAP, Lenis y Three.js, y cada una trae además el prompt de Claude Code que arma su sección de apertura. También ofrece temas y secciones para Shopify.",
+		"Conviene cuando necesitas una landing llamativa y prefieres partir de un proyecto probado en lugar de montar la coreografía de animaciones desde cero."
+	],
+	"uses": [
+		"Lanzar la landing de un producto con un hero en vídeo que avanza al ritmo del scroll.",
+		"Entregar a un cliente un sitio con escenas 3D en Three.js sin programar la escena desde cero.",
+		"Estudiar cómo se combinan GSAP, SplitText y Lenis leyendo el código de una plantilla real."
+	],
+	"caveats": [
+		"Las fotos, vídeos y modelos de las demos son solo de muestra: hay que reemplazarlos por material propio o con licencia antes de publicar.",
+		"Una plantilla suelta cubre un solo proyecto; para varios sitios hace falta otra licencia o el acceso completo.",
+		"Con la cuenta gratis solo se obtienen los prompts, con un límite de dos por día; el código completo es de pago."
+	],
+	"pricing": "freemium",
+	"pricingNote": "Prompts gratis con cuenta; cada plantilla cuesta 19 USD y el acceso completo, 249 USD en pago único.",
+	"pricingUrl": "https://smartduke.studio/pricing",
+	"idealFor": "Freelancers y estudios que entregan landings con mucha animación.",
+	"reviewedAt": "2026-12-01",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-01"
+}

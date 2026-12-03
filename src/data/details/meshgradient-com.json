@@ -1,0 +1,21 @@
+{
+	"whatIs": [
+		"MESH es un generador de degradados de malla que corre en el navegador con shaders WebGL. Trabajas en dos pasos: primero ubicas los puntos que definen los colores y después arrastras los puntos de salida para deformar el resultado. El degradado final se descarga como una imagen PNG de 2000 × 2000 píxeles.",
+		"Conviene cuando quieres un fondo de colores suaves y orgánico para una cabecera o una tarjeta, y un degradado lineal o radial de CSS se queda corto."
+	],
+	"uses": [
+		"Generar el fondo de la sección principal de una landing con colores de la marca.",
+		"Crear imágenes de portada para posts de un blog con una misma paleta.",
+		"Partir de un degradado de la galería y ajustarlo en vez de empezar de cero."
+	],
+	"caveats": [
+		"Exporta solo una imagen PNG; no entrega código CSS ni SVG, así que el fondo pesa como cualquier imagen.",
+		"Se maneja con el ratón (clic para agregar puntos y Shift + clic para quitarlos), por lo que en pantallas táctiles cuesta más."
+	],
+	"pricing": "free",
+	"pricingNote": "Gratis y sin cuenta.",
+	"idealFor": "Diseñadores y developers que necesitan fondos con degradados orgánicos.",
+	"reviewedAt": "2026-12-01",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-01"
+}
