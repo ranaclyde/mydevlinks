@@ -1,0 +1,22 @@
+{
+	"whatIs": [
+		"Remix Icon es un conjunto de más de 3200 iconos de estilo neutro, cada uno en versión de contorno (outlined) y rellena (filled) sobre una cuadrícula de 24x24. Puedes descargarlos como SVG o PNG desde la web, copiar el SVG para pegarlo en herramientas de diseño como Figma, o instalar el paquete remixicon y usarlos como fuente web.",
+		"Conviene cuando necesitas un catálogo amplio con estilo uniforme para interfaces de sistema, paneles o aplicaciones."
+	],
+	"uses": [
+		"Cargar remixicon.css y usar los iconos como fuente web con clases en un proyecto HTML.",
+		"Copiar el SVG de un icono y pegarlo directo en un archivo de Figma.",
+		"Descargar los iconos que necesita una app en SVG o PNG sin instalar ninguna librería."
+	],
+	"caveats": [
+		"Usa una licencia propia, no una de código abierto estándar: prohíbe vender los iconos como paquete independiente y usarlos como logo o marca.",
+		"Los iconos de marcas de terceros solo pueden usarse para representar o enlazar a esa marca.",
+		"El repositorio no publica componentes para frameworks; se usa como SVG o como fuente web."
+	],
+	"pricing": "free",
+	"pricingNote": "Gratis para uso personal y comercial bajo la licencia Remix Icon, con restricciones sobre reventa y logos.",
+	"idealFor": "Equipos que necesitan un catálogo grande de iconos de sistema con estilo uniforme.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

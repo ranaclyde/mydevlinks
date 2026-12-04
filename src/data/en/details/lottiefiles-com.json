@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"LottieFiles is a platform to create, find and publish Lottie animations, a lightweight vector format that plays on the web and in apps. It has a library of more than 800,000 free and premium animations, an online editor and plugins for Figma and After Effects.",
+		"It delivers animations in JSON and dotLottie formats, with runtimes to integrate them in code, and adds AI tools to generate animations from a prompt."
+	],
+	"uses": [
+		"Putting a loading or success animation on a form or in an app.",
+		"Replacing a heavy GIF on a landing page with a vector animation.",
+		"Editing the color and speed of a library animation before downloading it."
+	],
+	"caveats": [
+		"Free animations use the Lottie Simple License, which allows commercial use without attribution but requires derivatives to keep the same terms.",
+		"The license doesn't allow copying the library to build a similar or competing service.",
+		"The premium library, CDN hosting and AI features come with the paid plans."
+	],
+	"pricingNote": "There are free animations and tools; paid plans add the premium library, hosting and AI.",
+	"idealFor": "People who want lightweight animations for sites and apps without building them from scratch."
+}

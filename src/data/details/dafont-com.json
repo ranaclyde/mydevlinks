@@ -1,0 +1,22 @@
+{
+	"whatIs": [
+		"DaFont es un catálogo de fuentes para descargar, con más de 100.000 tipografías ordenadas por temas, autores, novedades y las más descargadas. Cada fuente muestra su autor, su licencia indicada, el número de descargas y un mapa de caracteres.",
+		"Sirve para encontrar tipografías decorativas, de fantasía o manuscritas, y para consultar qué caracteres incluye cada una antes de bajarla."
+	],
+	"uses": [
+		"Buscar una fuente manuscrita o de fantasía para un título o una invitación.",
+		"Revisar el mapa de caracteres para comprobar que incluye tildes y la ñ antes de descargarla.",
+		"Seguir las fuentes nuevas y las más descargadas para encontrar tendencias."
+	],
+	"caveats": [
+		"Las fuentes pertenecen a sus autores y pueden ser freeware, shareware, demos o de dominio público; muchas son gratis solo para uso personal.",
+		"La licencia que aparece sobre el botón de descarga es solo una indicación: confirma los términos en el archivo readme o con el autor.",
+		"Si una fuente no indica autor ni licencia, no significa que sea gratis. Algunas no incluyen tildes, números o ciertos signos."
+	],
+	"pricing": "free",
+	"pricingNote": "Descarga gratuita; muchas fuentes son gratis solo para uso personal y sus autores cobran el uso comercial.",
+	"idealFor": "Quien busca fuentes decorativas para proyectos personales y revisa la licencia antes de uso comercial.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

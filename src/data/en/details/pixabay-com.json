@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Pixabay is a free content bank with photos, illustrations, vectors, videos, music, sound effects, 3D models and GIFs. Community creators upload it, and you search by keyword from the browser.",
+		"It also offers a REST API to search images and videos from your own application, using a key you get when you sign up."
+	],
+	"uses": [
+		"Getting photos and illustrations for a site's hero or blog without buying licenses.",
+		"Using short videos as a landing page background.",
+		"Adding an image search to an app or a CMS through the API."
+	],
+	"caveats": [
+		"The API has a default limit of 100 requests per 60 seconds and requires caching responses for 24 hours.",
+		"Permanent hotlinking of images from their servers isn't allowed: you have to download and host them yourself.",
+		"The license doesn't allow selling content without transforming it, or using images with recognizable brands or logos for commercial purposes."
+	],
+	"pricingNote": "All content is free with no attribution required; the API is free too.",
+	"idealFor": "People who need free images and videos for their web projects."
+}

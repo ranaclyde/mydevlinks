@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"The Noun Project is a bank of nearly 10 million vector icons and photos made by creators, searchable by keyword and downloadable as SVG or PNG. It also gathers icon sets that share a single visual style.",
+		"It's a good fit when you need a very specific icon that open libraries don't have, or a coherent set from a single author."
+	],
+	"uses": [
+		"Finding the icon for an uncommon concept in a product section or a presentation.",
+		"Downloading a set of icons in one style to unify an app's interface.",
+		"Dragging icons from the Figma plugin while you lay out a design, without leaving the tool."
+	],
+	"caveats": [
+		"The free account doesn't include a commercial license or attribution-free use: that takes Noun Pro.",
+		"Unlimited SVG downloads, the color editor and unlimited plugin use are part of the paid plan.",
+		"One-click full set downloads and unlimited photos require the Noun Pro Plus plan."
+	],
+	"pricingNote": "There's a free account with attribution; the Noun Pro and Noun Pro Plus plans add a commercial license without attribution and SVG downloads.",
+	"idealFor": "Design and frontend work that needs specific icons or sets with a coherent style."
+}

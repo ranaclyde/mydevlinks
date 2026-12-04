@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Heroicons is a collection of hand-crafted SVG icons made by the Tailwind CSS team. It includes 316 icons in four styles (outline, solid, mini and micro), and you can copy the SVG straight from the website or install them through official React and Vue libraries.",
+		"It's a good fit when you want a clean, consistent set that pairs well with interfaces built with Tailwind."
+	],
+	"uses": [
+		"Adding icons to the buttons and menus of a Tailwind-built dashboard.",
+		"Copying a single SVG and pasting it into an HTML template without installing anything.",
+		"Using the React or Vue component in a project to import only the icons you need."
+	],
+	"caveats": [
+		"There are 316 icons, so it may fall short if you need many specific symbols.",
+		"Each style has its own size (for example, outline is 24x24 with a 1.5px stroke), and mixing them carelessly breaks visual consistency.",
+		"Official libraries exist only for React and Vue; in other frameworks you have to copy the SVG."
+	],
+	"pricingNote": "Open source under the MIT license.",
+	"idealFor": "Tailwind projects that need a polished, lightweight icon set."
+}

@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Colormind is a five-color palette generator that uses deep learning. It learns color styles from photographs, films and popular art, and loads different datasets each day. You can lock the colors you already have and let it fill in the rest.",
+		"Besides the plain palette, it applies it to a sample web page and a Bootstrap template, and offers a REST API with the same models."
+	],
+	"uses": [
+		"Completing a palette from one or two brand colors you already have.",
+		"Seeing a palette applied to a sample landing page before using it.",
+		"Requesting palettes from a script or an app through the REST API."
+	],
+	"caveats": [
+		"The daily models change every 24 hours, so a different palette may not come back tomorrow; save the codes you like.",
+		"The API is free only for personal and non-commercial use; for commercial use you need to write by email.",
+		"The example in the documentation calls the API over http, not https."
+	],
+	"pricingNote": "The site and the API are free for personal and non-commercial use; commercial use of the API is arranged by email.",
+	"idealFor": "Anyone who wants to complete a palette from their own colors or consume it through an API."
+}

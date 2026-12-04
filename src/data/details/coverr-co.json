@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"Coverr reúne videos, música e imágenes de stock gratuitos, aptos para proyectos personales y comerciales sin atribución. Además tiene un estudio de IA para generar videos, imágenes y música desde un prompt.",
+		"Ofrece una API REST y un servidor MCP para buscar su biblioteca desde tu aplicación o desde un agente de IA."
+	],
+	"uses": [
+		"Poner un video de stock de fondo en la portada de un sitio.",
+		"Buscar clips por API para una plantilla o un editor que ofrezca videos a sus usuarios.",
+		"Generar un clip o una imagen con IA para un anuncio o una landing."
+	],
+	"caveats": [
+		"Los archivos no se pueden revender ni subir a otros sitios de stock, y nada de Coverr puede usarse para entrenar modelos de IA.",
+		"El contenido marcado como Premium se descarga solo con un plan de pago; sin él, la versión con marca de agua no tiene licencia de uso.",
+		"Los logos y marcas que aparecen en los videos no están licenciados, y parte del contenido patrocinado sigue otras licencias."
+	],
+	"pricing": "freemium",
+	"pricingNote": "La biblioteca de stock es gratis; los planes de pago suman contenido premium y créditos de IA.",
+	"pricingUrl": "https://coverr.co/pricing",
+	"idealFor": "Quien busca videos y música de stock gratuitos, con opción de generar con IA.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

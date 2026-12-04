@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Remix Icon is a set of more than 3200 neutral-style icons, each in an outlined and a filled version on a 24x24 grid. You can download them as SVG or PNG from the website, copy the SVG to paste it into design tools such as Figma, or install the remixicon package and use them as a web font.",
+		"It's a good fit when you need a broad catalog with a uniform style for system interfaces, dashboards or apps."
+	],
+	"uses": [
+		"Loading remixicon.css and using the icons as a web font with classes in an HTML project.",
+		"Copying an icon's SVG and pasting it straight into a Figma file.",
+		"Downloading the icons an app needs as SVG or PNG without installing any library."
+	],
+	"caveats": [
+		"It uses its own license rather than a standard open-source one: it forbids selling the icons as a standalone pack and using them as a logo or brand.",
+		"Third-party brand icons may only be used to represent or link to that brand.",
+		"The repository doesn't publish framework components; it's used as SVG or as a web font."
+	],
+	"pricingNote": "Free for personal and commercial use under the Remix Icon license, with restrictions on resale and logos.",
+	"idealFor": "Teams that need a large catalog of system icons with a uniform style."
+}

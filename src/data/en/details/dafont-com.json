@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"DaFont is a catalog of fonts to download, with more than 100,000 typefaces organized by themes, authors, new releases and top downloads. Each font shows its author, its stated license, its download count and a character map.",
+		"It's useful for finding decorative, fantasy or handwritten typefaces, and for checking which characters each one includes before downloading it."
+	],
+	"uses": [
+		"Finding a handwritten or fantasy font for a title or an invitation.",
+		"Checking the character map to confirm it includes accents and the ñ before downloading.",
+		"Following new and top-downloaded fonts to spot trends."
+	],
+	"caveats": [
+		"Fonts belong to their authors and can be freeware, shareware, demos or public domain; many are free for personal use only.",
+		"The license shown above the download button is only an indication: confirm the terms in the readme file or with the author.",
+		"If a font lists no author or license, that doesn't mean it's free. Some don't include accents, numbers or certain punctuation."
+	],
+	"pricingNote": "Free to download; many fonts are free for personal use only, and their authors charge for commercial use.",
+	"idealFor": "People looking for decorative fonts for personal projects who check the license before commercial use."
+}

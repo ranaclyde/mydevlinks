@@ -1,0 +1,21 @@
+{
+	"whatIs": [
+		"Humaaans es una librería de ilustraciones de personas que se arman combinando piezas: peinados, camisetas, pantalones y posturas del cuerpo. Su autor es Pablo Stanley, y se puede descargar o usar desde Blush.",
+		"Conviene cuando quieres personajes con un estilo propio y flexible, sin depender de ilustraciones ya cerradas."
+	],
+	"uses": [
+		"Ilustrar estados vacíos, de error o de éxito en una aplicación.",
+		"Armar una escena para el hero de una landing, componiendo personajes a tu medida.",
+		"Preparar pantallas de onboarding con personajes que se parezcan a tu público."
+	],
+	"caveats": [
+		"La descarga trae las piezas para armar los personajes en una herramienta de diseño; para combinarlas desde el navegador hay que usar Blush, que tiene funciones de pago.",
+		"El estilo es muy reconocible, así que tus ilustraciones pueden parecerse a las de otros proyectos."
+	],
+	"pricing": "free",
+	"pricingNote": "Licencia CC0 de dominio público, gratis para uso personal y comercial.",
+	"idealFor": "Diseñadores y developers que necesitan personajes personalizables y gratuitos.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

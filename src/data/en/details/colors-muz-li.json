@@ -1,0 +1,17 @@
+{
+	"whatIs": [
+		"Muzli Colors is a palette generator that starts from an initial color of your choice, or from one of the popular palettes on the home page, and builds color schemes. It also has collections, a search by topics such as landing page, dashboard or logo, and a color names section.",
+		"It belongs to Muzli, the design inspiration site, and ties in with its browser extension."
+	],
+	"uses": [
+		"Generating a color scheme from a project's brand color.",
+		"Searching palettes by type of piece, such as a dashboard or a pricing page.",
+		"Browsing palette collections for ideas before designing an interface."
+	],
+	"caveats": [
+		"It is an exploration tool; palettes come with no usage roles and no export to Tailwind or CSS variables.",
+		"It is part of the Muzli ecosystem, which nudges you to install its extension."
+	],
+	"pricingNote": "Free to use, with no paid plans.",
+	"idealFor": "Anyone who needs a quick palette from a base color."
+}

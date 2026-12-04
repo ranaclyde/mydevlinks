@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"The ManyPixels gallery is a free library of more than 20,000 illustrations in five styles: Playstroke, Birdview, Chromablue, Colossalflat and Azureline. You filter by style, category or color, and they cover topics like finance, technology, work or travel.",
+		"It's a good fit when you need lots of consistent illustrations for websites, presentations or apps, without paying or giving credit."
+	],
+	"uses": [
+		"Illustrating landing page sections in a uniform style.",
+		"Finding a finance or technology illustration for an article or a presentation.",
+		"Picking an illustration by color so it matches a project's palette."
+	],
+	"caveats": [
+		"The license doesn't allow redistributing the illustrations in packs or building a service similar to ManyPixels.",
+		"It also doesn't allow building integrations that link or embed them in an automated way.",
+		"If the illustration is the center of what you offer, for example to sell it or add it inside an app, it's best not to use it."
+	],
+	"pricingNote": "The gallery is free, including for commercial use; ManyPixels' subscription design service is sold separately.",
+	"idealFor": "Websites, presentations and apps that need free, consistent illustrations."
+}

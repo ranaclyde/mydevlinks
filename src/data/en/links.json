@@ -930,5 +930,105 @@
 	{
 		"id": "lumette-ai",
 		"description": "Complete websites with 3D scenes and React source code, plus interactive blocks with their prompt."
+	},
+	{
+		"id": "ifonts-xyz",
+		"description": "Font catalog to download, with personal and commercial licenses."
+	},
+	{
+		"id": "uimotion-fyi",
+		"description": "Library of UI animations with demos and CSS and React code."
+	},
+	{
+		"id": "manypixels-co-gallery",
+		"description": "Free gallery of more than 20,000 illustrations in five styles."
+	},
+	{
+		"id": "mockupworld-co",
+		"description": "Directory of free PSD and online mockups for iPhone, MacBook, packaging and more."
+	},
+	{
+		"id": "humaaans-com",
+		"description": "Mix-and-match illustrations of people, under the CC0 license."
+	},
+	{
+		"id": "blush-design",
+		"description": "Artist illustration collections you can customize and download."
+	},
+	{
+		"id": "lukaszadam-com",
+		"description": "Free SVG illustrations and icons under CC0, by a single author."
+	},
+	{
+		"id": "khroma-co",
+		"description": "AI palette generator that learns your color taste."
+	},
+	{
+		"id": "happyhues-co",
+		"description": "Color palettes shown on a real page, with the role of each color."
+	},
+	{
+		"id": "colors-muz-li",
+		"description": "Color palette generator from a base color or from collections."
+	},
+	{
+		"id": "colormind-io",
+		"description": "Five-color palette generator using deep learning, with an API."
+	},
+	{
+		"id": "pangrampangram-com",
+		"description": "Type foundry with signature fonts that are free to try."
+	},
+	{
+		"id": "dafont-com",
+		"description": "Catalog of 100,000+ fonts by theme, with a character map."
+	},
+	{
+		"id": "mixkit-co",
+		"description": "Free bank of stock videos, music and sound effects with no mandatory attribution."
+	},
+	{
+		"id": "coverr-co",
+		"description": "Free stock videos, music and images, with an AI studio and an API to search its library."
+	},
+	{
+		"id": "lottiefiles-com",
+		"description": "Library and editor of lightweight Lottie animations for sites and apps, with plugins and runtimes."
+	},
+	{
+		"id": "heroicons-com",
+		"description": "Hand-crafted SVG icons by the Tailwind team, in four styles."
+	},
+	{
+		"id": "feathericons-com",
+		"description": "Simple open-source line icons on a 24x24 grid."
+	},
+	{
+		"id": "remixicon-com",
+		"description": "3200+ system icons in outlined and filled styles, free to use."
+	},
+	{
+		"id": "lucide-dev",
+		"description": "Open-source SVG icon library with packages for several frameworks."
+	},
+	{
+		"id": "thenounproject-com",
+		"description": "Bank of millions of creator-made vector icons, in SVG and PNG."
+	},
+	{
+		"id": "iconoir-com",
+		"description": "1600+ free SVG icons, with libraries for React, Vue and Flutter."
+	},
+	{
+		"id": "brandcolors-net",
+		"description": "Official colors of 600+ brands, downloadable as CSS, SCSS, LESS or ASE."
+	},
+	{
+		"id": "loading-io",
+		"description": "Generator of animated spinners, icons and backgrounds in SVG, GIF and Lottie."
+	},
+	{
+		"id": "pixabay-com",
+		"description": "Free bank of photos, illustrations, videos and music, with an API to search its content."
 	}
 ]

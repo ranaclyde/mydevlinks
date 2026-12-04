@@ -1,0 +1,21 @@
+{
+	"whatIs": [
+		"BrandColors reúne los códigos hexadecimales oficiales de más de 600 marcas conocidas, con un enlace a la guía de estilo o la fuente de donde sale cada color. Lo creó DesignBombs y se recorre como una lista alfabética con buscador.",
+		"Puedes juntar varias marcas en una colección y descargarla como variables de CSS, SCSS, LESS o Stylus, o como paleta ASE para las aplicaciones de Adobe."
+	],
+	"uses": [
+		"Copiar el azul exacto de una red social para los botones de compartir de un blog.",
+		"Armar un archivo SCSS con los colores de las integraciones que muestra una página de producto.",
+		"Revisar los colores oficiales de una marca antes de maquetar un logo en una sección de clientes."
+	],
+	"caveats": [
+		"Algunas fuentes enlazadas son guías de estilo antiguas, así que conviene comparar con la guía actual de la marca antes de usar un color.",
+		"Para sumar una marca nueva hay que proponerla en su repositorio de GitHub."
+	],
+	"pricing": "free",
+	"pricingNote": "Gratis, con un anuncio de Carbon en la barra lateral.",
+	"idealFor": "Quien maqueta botones, integraciones o logos de terceros y necesita sus colores oficiales.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

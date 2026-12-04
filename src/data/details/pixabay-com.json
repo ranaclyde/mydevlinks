@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"Pixabay es un banco de contenido gratuito con fotos, ilustraciones, vectores, videos, música, efectos de sonido, modelos 3D y GIFs. Lo suben creadores de la comunidad y se busca por palabra clave desde el navegador.",
+		"También ofrece una API REST para buscar imágenes y videos desde tu propia aplicación, con una clave que se obtiene al registrarse."
+	],
+	"uses": [
+		"Conseguir fotos e ilustraciones para el hero o el blog de un sitio sin comprar licencias.",
+		"Usar videos cortos como fondo de una landing.",
+		"Integrar un buscador de imágenes en una app o un CMS con la API."
+	],
+	"caveats": [
+		"La API tiene un límite por defecto de 100 solicitudes cada 60 segundos y exige guardar las respuestas en caché durante 24 horas.",
+		"No se permite enlazar de forma permanente las imágenes desde sus servidores: hay que descargarlas y alojarlas tú.",
+		"La licencia no permite vender el contenido sin transformarlo ni usar con fines comerciales las imágenes donde aparecen marcas o logos reconocibles."
+	],
+	"pricing": "free",
+	"pricingNote": "Todo el contenido es gratis y sin atribución obligatoria; la API también es gratuita.",
+	"pricingUrl": "https://pixabay.com/service/license-summary/",
+	"idealFor": "Quien necesita imágenes y videos gratuitos para sus proyectos web.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

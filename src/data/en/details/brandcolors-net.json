@@ -1,0 +1,17 @@
+{
+	"whatIs": [
+		"BrandColors collects the official hex codes of more than 600 well-known brands, each linked to the style guide or source the color comes from. It was created by DesignBombs and works as an alphabetical list with a search box.",
+		"You can gather several brands into a collection and download it as CSS, SCSS, LESS or Stylus variables, or as an ASE palette for Adobe apps."
+	],
+	"uses": [
+		"Copying the exact blue of a social network for a blog's share buttons.",
+		"Building an SCSS file with the colors of the integrations shown on a product page.",
+		"Checking a brand's official colors before laying out its logo in a customers section."
+	],
+	"caveats": [
+		"Some linked sources are old style guides, so compare with the brand's current guide before using a color.",
+		"To add a new brand you have to suggest it in their GitHub repository."
+	],
+	"pricingNote": "Free, with a Carbon ad in the sidebar.",
+	"idealFor": "Anyone building buttons, integrations or third-party logos who needs their official colors."
+}

@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Mockup World is a directory of free mockups that gathers PSD templates, including ones for iPhone, MacBook, packaging, posters and apparel, along with browser-based mockup generators. It has collected more than 4,600 since 2014.",
+		"Each listing links to the original creator's page, where the download happens; Mockup World doesn't host the files."
+	],
+	"uses": [
+		"Showing an app screenshot inside an iPhone or a MacBook on a project's landing page.",
+		"Presenting a logo on a poster, a box or a card for a client.",
+		"Putting together a realistic preview of a landing page without opening Figma."
+	],
+	"caveats": [
+		"Each mockup has its creator's license: check whether it allows commercial use and whether it requires credit before using it in a job.",
+		"Editing PSDs with smart objects requires Photoshop or a compatible editor, such as Photopea.",
+		"Links lead to third-party sites, and some creators also sell paid bundles."
+	],
+	"pricingNote": "The directory is free; some creators sell paid bundles separately.",
+	"idealFor": "People who need free PSD or online mockups to present designs."
+}

@@ -1,0 +1,22 @@
+{
+	"whatIs": [
+		"UI Motion es una biblioteca de animaciones de interfaz tomadas de productos conocidos, como Slack, Linear, Stripe o iOS, con una demostración interactiva de cada una. Cada patrón explica la sensación que busca, el razonamiento detrás y los valores exactos para recrearlo, con código en CSS, React y Framer Motion.",
+		"Sirve para desarrollar criterio sobre movimiento y para copiar el código de microinteracciones como un confeti, una hoja inferior (bottom sheet) o la sacudida de un error."
+	],
+	"uses": [
+		"Copiar la animación de error de un formulario en CSS y ajustarla a tu diseño.",
+		"Entender las curvas de easing y la física de resorte antes de animar una hoja inferior.",
+		"Buscar referencias de movimiento para proponer microinteracciones a tu equipo de diseño."
+	],
+	"caveats": [
+		"Es una biblioteca de patrones para consultar y copiar, no un paquete que se instale con npm.",
+		"Las demostraciones imitan animaciones de otros productos: úsalas como referencia y adapta el resultado a tu marca.",
+		"El código viene en CSS, React y Framer Motion; en otro framework tendrás que traducirlo."
+	],
+	"pricing": "free",
+	"pricingNote": "Gratuito para la comunidad y de código abierto, sin plan pago.",
+	"idealFor": "Diseñadores y developers que quieren aprender y reutilizar microinteracciones.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

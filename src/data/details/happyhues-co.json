@@ -1,0 +1,21 @@
+{
+	"whatIs": [
+		"Happy Hues es un sitio de paletas de color que las muestra aplicadas a una página real, con fondo, titulares, botones e ilustración, en lugar de como simples muestras sueltas. Cada paleta indica para qué se usa cada color, y con un clic copias su código hex.",
+		"También incluye una introducción corta a la teoría del color: matiz, tinte, sombra, tono, valor y saturación, y la psicología de cada color."
+	],
+	"uses": [
+		"Elegir una paleta para una landing viendo cómo se comporta en botones y textos.",
+		"Aprender qué color asignar a fondo, titular, botón o ilustración.",
+		"Copiar los códigos hex de una paleta directo a tus variables CSS."
+	],
+	"caveats": [
+		"Las paletas vienen con un rol fijo por color, así que quizá debas ajustarlas para tu propio sistema de diseño.",
+		"Es un sitio de consulta: no genera paletas nuevas ni exporta a formatos como Tailwind."
+	],
+	"pricing": "free",
+	"pricingNote": "Se usa gratis, sin planes de pago.",
+	"idealFor": "Developers sin formación en diseño que necesitan una paleta que ya funcione en contexto.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

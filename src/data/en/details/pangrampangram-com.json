@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Pangram Pangram Foundry is a type foundry that sells font families made for designers, such as Neue Montreal, Neue Gstaad, Altera or Frama. It also offers a Font Starter Pack with more than 80 typefaces, about 1,300 styles and 42 professional mockups.",
+		"Its fonts can be tried for free: each one includes the full glyph set and some key styles. A commercial project requires buying the license."
+	],
+	"uses": [
+		"Trying a typeface in a portfolio or a mockup before buying it.",
+		"Choosing a site's brand font and licensing it for web based on the page's traffic.",
+		"Building a type system with modern families for a client project."
+	],
+	"caveats": [
+		"The free version is for personal use only; any commercial project requires a paid license.",
+		"Commercial licenses start at 40 USD and the cost depends on usage: workstations, web pageviews, app users or social media followers.",
+		"Some new fonts appear in early access."
+	],
+	"pricingNote": "Free-to-try fonts for personal use; commercial licenses start at 40 USD.",
+	"idealFor": "Designers and developers looking for signature typefaces who are willing to pay for the license."
+}

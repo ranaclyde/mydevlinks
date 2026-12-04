@@ -1,0 +1,22 @@
+{
+	"whatIs": [
+		"Iconoir es una biblioteca de iconos SVG de código abierto con 1383 iconos, 288 de ellos también en variante rellena (1671 SVG en total), diseñados sobre una cuadrícula de 24x24. Se descargan desde la web o con el paquete iconoir, y hay librerías para React, React Native, Vue y Flutter, además de CSS y una versión para Figma.",
+		"Conviene cuando quieres un set amplio y gratuito que no exija registro ni atribución."
+	],
+	"uses": [
+		"Instalar iconoir-react para usar los iconos como componentes en una aplicación React.",
+		"Cargar el archivo CSS de Iconoir para usar los iconos en un sitio sin framework.",
+		"Usar el paquete de Flutter o React Native para mantener el mismo set de iconos en una app móvil."
+	],
+	"caveats": [
+		"Solo 288 de los 1383 iconos tienen variante rellena.",
+		"Cada plataforma tiene su paquete aparte, con su propia versión y documentación.",
+		"El proyecto pide apoyo económico en Open Collective, aunque el uso es gratuito."
+	],
+	"pricing": "free",
+	"pricingNote": "Código abierto con licencia MIT, sin registro ni atribución.",
+	"idealFor": "Equipos que necesitan un set grande de iconos con paquetes para web y móvil.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}
