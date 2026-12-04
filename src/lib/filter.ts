@@ -144,10 +144,22 @@ function typedUrlPart(word: string): string {
 	return stripped || word;
 }
 
+/**
+ * El nombre cortado donde cambia a mayúscula ("unDraw" → "un Draw", "HyperUI" → "Hyper UI"),
+ * para que una palabra corta lo encuentre por esa parte. Vacío si no cambia.
+ */
+function nameParts(name: string): string {
+	const split = name
+		.replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2')
+		.replace(/(\p{Lu})(\p{Lu}\p{Ll})/gu, '$1 $2');
+	return split === name ? '' : split;
+}
+
 function haystack(item: FilterItem): string {
 	return normalize(
 		[
 			item.name,
+			nameParts(item.name),
 			item.description ?? '',
 			item.tech.join(' '),
 			...(item.labels ?? [item.category, ...(item.tags ?? [])]),

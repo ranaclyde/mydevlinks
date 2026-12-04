@@ -174,6 +174,17 @@ describe('palabras cortas', () => {
 		expect(matches({ ...sinDescripcion, name: 'Crear algo' }, { ...empty, query: 'rea' })).toBe(false);
 	});
 
+	it('una mayúscula dentro del nombre también empieza palabra', () => {
+		const undraw = { ...sinDescripcion, name: 'unDraw' };
+		const hyper = { ...sinDescripcion, name: 'HyperUI' };
+		const buttons = { ...sinDescripcion, name: 'TailwindCSS Buttons' };
+		expect(matches(undraw, { ...empty, query: 'dr' })).toBe(true);
+		expect(matches(undraw, { ...empty, query: 'undraw' })).toBe(true);
+		expect(matches(hyper, { ...empty, query: 'ui' })).toBe(true);
+		expect(matches(buttons, { ...empty, query: 'css' })).toBe(true);
+		expect(matches(buttons, { ...empty, query: 'ai' })).toBe(false);
+	});
+
 	it('desde cuatro caracteres se sigue buscando dentro de la palabra', () => {
 		expect(matches(tailwind, { ...empty, query: 'twin' })).toBe(false);
 		expect(matches(tailwind, { ...empty, query: 'ailw' })).toBe(true);
