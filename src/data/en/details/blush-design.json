@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Blush is a library of illustration collections made by artists from different countries. You pick a style, customize the pieces until you build your own version and download it as PNG or SVG. It also has plugins for Figma and Sketch.",
+		"It's a good fit when you want author-style illustrations adjusted to your design, without having to draw them."
+	],
+	"uses": [
+		"Customizing an illustration for a product's empty states.",
+		"Illustrating a landing page hero in a consistent style.",
+		"Inserting illustrations straight into Figma or Sketch while you iterate on a design."
+	],
+	"caveats": [
+		"The free plan doesn't unlock every illustration or the SVG format; vector files are part of the paid plan.",
+		"The license doesn't allow reselling or redistributing the illustrations, using them as the basis for merchandise, or building a similar service.",
+		"No attribution is required, although artists appreciate being credited."
+	],
+	"pricingNote": "There's a free plan; the paid plan unlocks every illustration, the SVG format and print-resolution PNGs.",
+	"idealFor": "Designers and teams who want customizable illustrations for their products."
+}

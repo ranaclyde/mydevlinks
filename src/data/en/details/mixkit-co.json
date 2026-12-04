@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Mixkit is a bank of stock videos, music, sound effects, video templates and icons that you download at no cost. Envato maintains it, and each content type has its own license.",
+		"For a website it's most useful for its videos: watermark-free clips you can use as a background or inside a report."
+	],
+	"uses": [
+		"Putting a background video on a landing page's hero.",
+		"Adding a sound effect or a music track to a demo or a product video.",
+		"Getting clips for a reel or an ad without paying for a license."
+	],
+	"caveats": [
+		"There are two video licenses: the free one allows commercial projects and the restricted one allows personal projects only, so check which one each clip has.",
+		"The music license doesn't allow use in video games, TV or radio broadcasts, or on CDs or DVDs.",
+		"Sound effects can't be redistributed on their own, as stock or inside a template."
+	],
+	"pricingNote": "The content is free; Envato sells a subscription with more assets separately.",
+	"idealFor": "People who need free videos, music and sounds for web or video projects."
+}

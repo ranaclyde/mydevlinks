@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"Blush es una biblioteca de colecciones de ilustraciones hechas por artistas de distintos países. Eliges un estilo, personalizas las piezas hasta armar tu versión y la descargas en PNG o SVG. También tiene plugins para Figma y Sketch.",
+		"Conviene cuando quieres ilustraciones con estilo de autor, ajustadas a tu diseño, sin tener que dibujarlas."
+	],
+	"uses": [
+		"Personalizar una ilustración para los estados vacíos de un producto.",
+		"Ilustrar el hero de una landing con un estilo coherente.",
+		"Insertar ilustraciones directo en Figma o Sketch mientras iteras el diseño."
+	],
+	"caveats": [
+		"En el plan gratis no se desbloquean todas las ilustraciones ni el formato SVG; el vectorial es parte del plan pago.",
+		"La licencia no permite revender ni redistribuir las ilustraciones, usarlas como base de merchandising ni armar un servicio similar.",
+		"No se requiere atribución, aunque a los artistas les gusta que los menciones."
+	],
+	"pricing": "freemium",
+	"pricingNote": "Hay plan gratis; el plan pago desbloquea todas las ilustraciones, el formato SVG y los PNG de resolución de impresión.",
+	"pricingUrl": "https://blush.design/plans",
+	"idealFor": "Diseñadores y equipos que quieren ilustraciones personalizables para sus productos.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

@@ -1,0 +1,17 @@
+{
+	"whatIs": [
+		"Humaaans is a library of illustrations of people built by combining pieces: hairdos, tops, pants and body postures. Its author is Pablo Stanley, and it can be downloaded or used from Blush.",
+		"It's a good fit when you want characters with their own flexible style, without depending on closed, finished illustrations."
+	],
+	"uses": [
+		"Illustrating empty, error or success states in an application.",
+		"Putting together a scene for a landing page hero, composing characters to your needs.",
+		"Preparing onboarding screens with characters that look like your audience."
+	],
+	"caveats": [
+		"The download includes the pieces to build characters in a design tool; to combine them in the browser you need Blush, which has paid features.",
+		"The style is very recognizable, so your illustrations may look like those of other projects."
+	],
+	"pricingNote": "CC0 public domain license, free for personal and commercial use.",
+	"idealFor": "Designers and developers who need customizable, free characters."
+}

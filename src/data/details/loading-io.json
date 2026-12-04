@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"loading.io es un editor en el navegador para generar spinners y loaders animados: eliges un modelo, ajustas color, tamaño, velocidad y otros parámetros, y lo descargas en SVG, GIF, PNG y otros formatos, incluido Lottie. Además anima iconos, textos, patrones y fondos, y suma un generador de sets de iconos con IA.",
+		"Conviene cuando necesitas un indicador de carga a medida sin dibujarlo ni sumar una librería de JavaScript, ya que el SVG animado funciona solo en el navegador. También publica librerías propias como loading.css, transition.css y Loading Bar."
+	],
+	"uses": [
+		"Generar un spinner en SVG con los colores de la marca para el estado de carga de una app.",
+		"Exportar un loader en Lottie para usarlo en una app móvil o web.",
+		"Crear un fondo o un patrón animado y descargarlo en SVG para una landing."
+	],
+	"caveats": [
+		"Hay varias licencias: algunos recursos son de dominio público, otros piden atribución a loading.io y otros son de pago; revisa cuál indica cada descarga.",
+		"El plan gratis incluye 10 recursos guardados y no desbloquea todas las animaciones ni las funciones del editor.",
+		"No se pueden revender ni regalar los recursos descargados como producto principal."
+	],
+	"pricing": "freemium",
+	"pricingNote": "Plan gratis con recursos libres; el plan Pro cuesta 9,99 USD al mes o 39,99 USD al año y quita la atribución.",
+	"pricingUrl": "https://loading.io/pricing/",
+	"idealFor": "Developers que quieren indicadores de carga y animaciones simples a medida, sin herramientas de diseño.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

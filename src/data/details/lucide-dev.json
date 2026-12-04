@@ -1,0 +1,22 @@
+{
+	"whatIs": [
+		"Lucide es una biblioteca de iconos SVG de código abierto, mantenida por la comunidad como continuación de Feather. Su portada indica 2166 iconos y ofrece paquetes oficiales para JavaScript, React, Vue, Svelte, Solid, Preact, React Native, Angular y Astro, además de SVG estático. Los iconos admiten ajustar color, tamaño y grosor del trazo, y se pueden importar uno a uno.",
+		"Conviene cuando quieres un set amplio y consistente con integración directa en tu framework."
+	],
+	"uses": [
+		"Importar solo los iconos necesarios en un proyecto React y ajustar su tamaño y grosor con props.",
+		"Usar el paquete de Vue, Svelte o Angular de una aplicación para mantener el mismo estilo en todas las vistas.",
+		"Buscar un icono en la web y copiar su SVG para una maqueta rápida."
+	],
+	"caveats": [
+		"Los iconos son de línea; no hay variantes rellenas.",
+		"Cada framework tiene su paquete aparte, con su propia documentación y versión.",
+		"Los paquetes de Angular, Svelte y Vue usan nombres bajo el alcance @lucide, distintos de los de React o Solid, así que revisa el nombre correcto al instalar."
+	],
+	"pricing": "free",
+	"pricingNote": "Código abierto con licencia ISC.",
+	"idealFor": "Proyectos de frontend que quieren un set consistente con paquetes para su framework.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

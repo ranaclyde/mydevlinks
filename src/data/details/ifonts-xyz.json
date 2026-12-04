@@ -1,0 +1,21 @@
+{
+	"whatIs": [
+		"iFonts es un agregador de fuentes para descargar, organizado por estilos como sans serif, serif, slab serif, display, blackletter, script y símbolos. Cada fuente tiene su propia página con una vista previa y su descarga, y el catálogo se alimenta con fuentes enviadas por terceros.",
+		"Sirve para explorar muchas opciones de tipografía decorativa o de acento en un solo lugar, sobre todo cuando buscas algo distinto a las fuentes habituales de la web."
+	],
+	"uses": [
+		"Buscar una fuente display o script para el título de una landing o de un póster.",
+		"Probar varias tipografías de acento para un logotipo o una maqueta antes de decidir.",
+		"Recorrer las categorías para encontrar fuentes de estilo blackletter o de símbolos."
+	],
+	"caveats": [
+		"La licencia varía por fuente: algunas son solo para uso personal y otras permiten uso comercial, así que revisa cada una antes de publicar.",
+		"Algunas fuentes son versiones de prueba de una versión completa, con juego de caracteres limitado o sin permiso de incrustación (embedding) hasta comprar la licencia comercial."
+	],
+	"pricing": "free",
+	"pricingNote": "Descarga gratuita; la licencia de cada fuente la fija su autor y algunas son pruebas de versiones de pago.",
+	"idealFor": "Quien busca fuentes decorativas y de acento y está dispuesto a revisar la licencia de cada una.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

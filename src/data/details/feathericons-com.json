@@ -1,0 +1,22 @@
+{
+	"whatIs": [
+		"Feather es una colección de iconos de código abierto diseñados sobre una cuadrícula de 24x24, con énfasis en la simpleza y la consistencia. Se pueden usar como SVG, con el paquete feather-icons (que reemplaza etiquetas con atributo data-feather por el SVG) o con una biblioteca de componentes de Figma.",
+		"Conviene para interfaces minimalistas donde basta un trazo uniforme y no hace falta un catálogo enorme."
+	],
+	"uses": [
+		"Agregar iconos a un sitio en HTML plano con un script y la etiqueta data-feather.",
+		"Prototipar una interfaz en Figma con la biblioteca de componentes de Feather.",
+		"Generar el SVG de un icono desde Node con feather.icons y su método toSvg()."
+	],
+	"caveats": [
+		"Es un set pequeño y de un solo estilo de línea, sin variantes rellenas.",
+		"Los paquetes para React y Vue que se mencionan en su repositorio son proyectos de terceros, no oficiales.",
+		"Lucide es una continuación de Feather mantenida por la comunidad, con un catálogo mayor, por si necesitas más iconos."
+	],
+	"pricing": "free",
+	"pricingNote": "Código abierto con licencia MIT.",
+	"idealFor": "Quien busca iconos de línea simples y livianos para una interfaz minimalista.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

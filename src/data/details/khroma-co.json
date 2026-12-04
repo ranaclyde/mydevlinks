@@ -1,0 +1,21 @@
+{
+	"whatIs": [
+		"Khroma es un generador de paletas con IA que aprende tus gustos: eliges un conjunto de colores y una red neuronal, que corre en tu navegador, produce combinaciones que te van a gustar y descarta las que no.",
+		"Sirve para explorar ideas de color sin partir de cero. Cada combinación se puede ver como tipografía, degradado, paleta o sobre una imagen propia, y se guarda en una colección."
+	],
+	"uses": [
+		"Encontrar la paleta de partida de una landing o de un tema de interfaz.",
+		"Probar cómo se ve un par de colores como texto sobre fondo antes de definir los tokens de diseño.",
+		"Copiar el código CSS y los valores hex o rgb de las combinaciones que guardaste."
+	],
+	"caveats": [
+		"Las sugerencias dependen de los colores que elijas al entrenarlo, así que conviene dedicarle unos minutos al inicio.",
+		"Entrega pares de colores, no una escala completa de tonos para un sistema de diseño."
+	],
+	"pricing": "free",
+	"pricingNote": "Se usa gratis, sin planes de pago.",
+	"idealFor": "Quien busca combinaciones de color nuevas y no sabe por dónde empezar.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

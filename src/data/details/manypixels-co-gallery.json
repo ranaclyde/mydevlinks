@@ -1,0 +1,22 @@
+{
+	"whatIs": [
+		"La galería de ManyPixels es una biblioteca gratuita de más de 20.000 ilustraciones en cinco estilos: Playstroke, Birdview, Chromablue, Colossalflat y Azureline. Se filtran por estilo, categoría o color y cubren temas como finanzas, tecnología, trabajo o viajes.",
+		"Conviene cuando necesitas muchas ilustraciones coherentes para webs, presentaciones o apps, sin pagar ni dar crédito."
+	],
+	"uses": [
+		"Ilustrar secciones de una landing con un estilo uniforme.",
+		"Buscar una ilustración de finanzas o tecnología para un artículo o una presentación.",
+		"Elegir una ilustración según su color para que combine con la paleta de un proyecto."
+	],
+	"caveats": [
+		"La licencia no permite redistribuir las ilustraciones en packs ni armar un servicio parecido a ManyPixels.",
+		"Tampoco permite crear integraciones que las enlacen o incrusten de forma automatizada.",
+		"Si la ilustración es el centro de lo que ofreces, por ejemplo para venderla o añadirla dentro de una app, conviene no usarla."
+	],
+	"pricing": "free",
+	"pricingNote": "La galería es gratis, también para uso comercial; el servicio de diseño por suscripción de ManyPixels se vende aparte.",
+	"idealFor": "Webs, presentaciones y apps que necesitan ilustraciones gratuitas y consistentes.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

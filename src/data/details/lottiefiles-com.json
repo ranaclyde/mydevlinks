@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"LottieFiles es una plataforma para crear, buscar y publicar animaciones Lottie, un formato vectorial liviano que se reproduce en web y apps. Tiene una biblioteca de más de 800.000 animaciones gratuitas y premium, un editor en línea y plugins para Figma y After Effects.",
+		"Entrega las animaciones en los formatos JSON y dotLottie, con runtimes para integrarlas en el código, y suma herramientas de IA para generar animaciones desde un prompt."
+	],
+	"uses": [
+		"Poner una animación de carga o de éxito en un formulario o una app.",
+		"Reemplazar un GIF pesado en una landing por una animación vectorial.",
+		"Editar el color y la velocidad de una animación de la biblioteca antes de descargarla."
+	],
+	"caveats": [
+		"Las animaciones gratuitas usan la Lottie Simple License, que permite uso comercial sin atribución pero exige mantener los mismos términos en los derivados.",
+		"La licencia no permite copiar la biblioteca para crear un servicio parecido o competidor.",
+		"La biblioteca premium, el alojamiento con CDN y las funciones de IA van en los planes de pago."
+	],
+	"pricing": "freemium",
+	"pricingNote": "Hay animaciones y herramientas gratis; los planes de pago suman la biblioteca premium, el alojamiento y la IA.",
+	"pricingUrl": "https://lottiefiles.com/pricing",
+	"idealFor": "Quien quiere animaciones ligeras para sitios y apps sin hacerlas desde cero.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}

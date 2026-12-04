@@ -1,0 +1,17 @@
+{
+	"whatIs": [
+		"iFonts is a font aggregator for downloading, organized by styles such as sans serif, serif, slab serif, display, blackletter, script and symbols. Each font has its own page with a preview and its download, and the catalog is fed by fonts submitted by third parties.",
+		"It's useful for exploring lots of decorative or accent typography in one place, especially when you want something different from the usual web fonts."
+	],
+	"uses": [
+		"Finding a display or script font for the title of a landing page or a poster.",
+		"Trying several accent typefaces for a logo or a mockup before deciding.",
+		"Browsing the categories to find blackletter or symbol-style fonts."
+	],
+	"caveats": [
+		"The license varies by font: some are for personal use only and others allow commercial use, so check each one before publishing.",
+		"Some fonts are trial versions of a full version, with a limited character set or no embedding permission until you buy the commercial license."
+	],
+	"pricingNote": "Free to download; each font's license is set by its author, and some are trials of paid versions.",
+	"idealFor": "People looking for decorative and accent fonts who are willing to check each font's license."
+}

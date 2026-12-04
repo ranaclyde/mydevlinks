@@ -1,0 +1,22 @@
+{
+	"whatIs": [
+		"Lukasz Adam es el sitio de un ilustrador que publica una biblioteca de ilustraciones e iconos SVG gratuitos, con licencia CC0, en estilos variados: personajes, escenas, iconos de línea y más. Además ofrece un curso de Astro y otros contenidos.",
+		"Conviene cuando necesitas ilustraciones SVG para una web y no quieres preocuparte por la atribución."
+	],
+	"uses": [
+		"Añadir una ilustración de código o programación a una landing para developers.",
+		"Usar iconos SVG sueltos en una sección de características.",
+		"Ilustrar una página de error o de espera con un personaje."
+	],
+	"caveats": [
+		"Para descargar las ilustraciones hay que dejar un correo electrónico, y con él llegan avisos de ilustraciones nuevas.",
+		"El sitio es de un solo autor, así que el catálogo y su estilo dependen de lo que publique.",
+		"Hay que descargar y revisar cada set antes de usarlo, porque no es una librería de iconos con paquete npm."
+	],
+	"pricing": "free",
+	"pricingNote": "Licencia CC0 sin atribución, gratis para uso personal y comercial; hay un botón opcional para invitar un café al autor.",
+	"idealFor": "Developers que buscan ilustraciones SVG gratuitas para sus webs.",
+	"reviewedAt": "2026-12-03",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-03"
+}
