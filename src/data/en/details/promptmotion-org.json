@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Prompt Motion collects motion design pieces created with Claude Opus: showreels, product launches, explainers and interface animations. Each entry shows the video, the prompt or skill used to make it, the model, and a link to the creator's original post. Besides the gallery, it has a separate library of more than 1,700 prompts, filterable by type, such as motion graphics, 3D scenes or UI motion.",
+		"It helps you see what you can get by asking an AI for animations and start from a prompt that already worked, instead of writing one from scratch."
+	],
+	"uses": [
+		"Find an interface animation prompt to ask Claude for a landing page animation.",
+		"Start from a product launch prompt to build the promo video for a project.",
+		"Pick up ideas on pacing and transitions before animating a section in code."
+	],
+	"caveats": [
+		"Pieces vary in format: some are an animated HTML or SVG file, others videos made with Remotion or other tools, and not all of them say which one was used.",
+		"The videos and prompts belong to their creators and the site publishes no usage license, so check the original post before reusing anything in a commercial project.",
+		"The prompts were tested with Claude models; with another AI the result can change quite a bit."
+	],
+	"pricingNote": "Viewing and copying prompts is free and needs no account.",
+	"idealFor": "People who ask an AI for animations and want prompts that already worked."
+}

@@ -1,0 +1,22 @@
+{
+	"whatIs": [
+		"interior.dev reúne 63 microinteracciones para React, repartidas en diez grupos: respuesta a acciones, campos de formulario, estados de carga, notificaciones, overlays, navegación, scroll, datos, gestos y contenido. No hay paquete que instalar: cada componente es un solo archivo en TypeScript que copias a components/interior o agregas con npx shadcn@latest add @interior/<componente>. Cada archivo trae un hook sin estilos (useX) y una versión ya estilada con Tailwind.",
+		"Conviene cuando la interfaz ya funciona pero se siente tosca: un botón de copiar sin respuesta, un spinner que dura más que la petición o un modal que aparece de golpe."
+	],
+	"uses": [
+		"Agregar un botón de copiar con confirmación animada a los bloques de código de una documentación.",
+		"Pedir confirmación con un botón que hay que mantener presionado antes de borrar algo en un panel.",
+		"Sumar una paleta de comandos o un drawer animado a una app React sin instalar otra librería de componentes."
+	],
+	"caveats": [
+		"Depende de Motion (el paquete motion), que tienes que instalar aparte.",
+		"Los componentes usan \"use client\" y clases de Tailwind, así que encajan mejor en proyectos con React y Tailwind, como los de Next.js.",
+		"Al copiar el código, las mejoras que publique el proyecto después no llegan solas: hay que volver a traer el archivo."
+	],
+	"pricing": "free",
+	"pricingNote": "Código abierto con licencia MIT.",
+	"idealFor": "Proyectos React con Tailwind que quieren pulir la respuesta de cada interacción.",
+	"reviewedAt": "2026-12-11",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-11"
+}
