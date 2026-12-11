@@ -3755,5 +3755,48 @@
 		"verified": true,
 		"private": false,
 		"logo": "/logos/pixabay-com.png"
+	},
+	{
+		"id": "interior-dev",
+		"name": "interior.dev",
+		"url": "https://www.interior.dev/",
+		"description": "Microinteracciones animadas para React que se copian como código fuente o se suman con la CLI de shadcn.",
+		"category": "components",
+		"tech": [
+			"React",
+			"Tailwind",
+			"TypeScript"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/interior-dev.svg"
+	},
+	{
+		"id": "promptmotion-org",
+		"name": "Prompt Motion",
+		"url": "https://promptmotion.org/",
+		"description": "Galería de animaciones y vídeos hechos con Claude, cada uno con el prompt o skill que lo generó.",
+		"category": "ai-builders",
+		"tech": [],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/promptmotion-org.png"
+	},
+	{
+		"id": "ui8-net",
+		"name": "UI8",
+		"url": "https://ui8.net/",
+		"logo": "/logos/ui8-net.svg",
+		"description": "Tienda de UI kits, plantillas con código, iconos, fuentes y mockups, con una sección de recursos gratis.",
+		"category": "components",
+		"tech": [
+			"Figma",
+			"React"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false
 	}
 ]
