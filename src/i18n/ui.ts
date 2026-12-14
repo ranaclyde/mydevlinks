@@ -182,6 +182,9 @@ const es = {
 		down: 'Caído',
 	} satisfies Record<Status, string>,
 	unverified: 'Sin verificar',
+	isNew: 'Nuevo',
+	addedOn: (date: string) => `Agregado el ${date}`,
+	addedAt: 'Agregado',
 	dateLocale: 'es',
 };
 
@@ -340,6 +343,9 @@ const en: Dictionary = {
 		down: 'Down',
 	},
 	unverified: 'Unverified',
+	isNew: 'New',
+	addedOn: (date: string) => `Added ${date}`,
+	addedAt: 'Added',
 	dateLocale: 'en',
 };
 

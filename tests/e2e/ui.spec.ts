@@ -590,4 +590,19 @@ test.describe('novedades', () => {
 		await expect(count(page)).toHaveText(TOTAL);
 		await expect.poll(() => new URL(page.url()).search).toBe('');
 	});
+
+	test('el sello "Nuevo" aparece en las fichas recientes y se oculta pasados 14 días', async ({ page }) => {
+		await fixClock(page);
+		await page.goto('/');
+		const stamp = page.locator('[data-card][data-name="beUI"] [data-new-stamp]');
+		await expect(stamp).toBeVisible();
+		await expect(stamp).toContainText('Nuevo');
+		await expect(stamp).toHaveAttribute('title', 'Agregado el 14 dic 2026');
+
+		// 27 días después ninguna ficha conserva el sello, aunque el build lo haya pintado.
+		await page.clock.setFixedTime(new Date('2027-01-10T12:00:00'));
+		await page.goto('/');
+		await expect(count(page)).toHaveText(TOTAL);
+		await expect(page.locator('[data-new-stamp]:visible')).toHaveCount(0);
+	});
 });

@@ -3,6 +3,7 @@ import { localizePath, toLocale, useTranslations } from '../i18n/ui';
 import type { Detail } from '../lib/details';
 import { VISIBLE_TECH } from '../lib/filter';
 import { domainOf, type Link } from '../lib/links';
+import { isNew, todayLocal } from '../lib/news';
 import { linkPath } from '../lib/seo';
 import Stamps from './Stamps.astro';
 
@@ -119,7 +120,7 @@ const text = verified ? description : down ? t.noDescriptionDown : t.noDescripti
 				</span>
 			</div>
 
-			<Stamps status={status} verified={verified} class="mr-1.5" />
+			<Stamps status={status} verified={verified} added={addedAt} isNew={isNew(addedAt, todayLocal())} class="mr-1.5" />
 		</div>
 
 		<p
