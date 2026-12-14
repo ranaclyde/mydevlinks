@@ -1,7 +1,7 @@
 import { ADDED_DAYS, ADDED_RANGES, type AddedRange } from './news';
 
-/** Tecnologías visibles en una ficha antes de resumirlas en "+N". */
-export const VISIBLE_TECH = 5;
+/** Chips visibles en una ficha antes de resumirlas en "+N": con su ancho fijo, entran en una línea. */
+export const VISIBLE_TECH = 3;
 /** Tecnologías del panel antes de "Ver las N". */
 export const TOP_TECHS = 12;
 

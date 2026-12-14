@@ -113,7 +113,8 @@ function arrangeChips(card: Card, active: Set<string>) {
 	if (card.chips.length === 0) return;
 	const hits = card.chips.filter((chip) => active.has(chip.dataset.chip ?? ''));
 	const others = card.chips.filter((chip) => !hits.includes(chip));
-	const shown = Math.max(VISIBLE_TECH, hits.length);
+	// Siempre las mismas: la fila es de una línea. Las marcadas van primero.
+	const shown = VISIBLE_TECH;
 	const ordered = [...hits, ...others];
 	const box = card.el.querySelector('[data-chips]') as HTMLElement;
 	const more = box.querySelector<HTMLElement>('[data-more]');

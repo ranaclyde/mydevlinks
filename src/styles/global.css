@@ -172,6 +172,10 @@
 
 html {
 	scrollbar-color: var(--line-strong) transparent;
+	/* El lugar de la barra queda reservado: una página corta y una larga tienen el mismo ancho y las mismas columnas. */
+	scrollbar-gutter: stable;
+	/* Alto mínimo de las fichas del directorio en tablet y escritorio: la de contenido más alto (nombre, dos líneas de descripción y una fila de chips). */
+	--card-min-h: 161px;
 }
 
 /* El encabezado fijo no debe tapar lo que recibe el foco o un ancla. */
@@ -420,15 +424,16 @@ html:not([data-js]) [data-app] {
 		}
 	}
 
-	/* En pantallas táctiles no hay hover: se ven todas en línea. */
-	@media (hover: none) {
-		.chips-rest {
-			display: contents;
-		}
-
-		.chip.more {
-			display: none;
-		}
+	/*
+	 * Fila de chips de una ficha: una sola línea, cada chip con el mismo ancho y "…" si el nombre no entra.
+	 * El "+N" mide lo que su texto; la lista que despliega muestra los nombres completos.
+	 * En pantallas táctiles el "+N" queda como resumen: la lista completa está en el detalle.
+	 */
+	.chip-row > .chip:not(.more, .more-static) {
+		flex: none;
+		width: 72px;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 
 	/* Detalle: botón "+N" que despliega en línea las tecnologías que no se muestran. */

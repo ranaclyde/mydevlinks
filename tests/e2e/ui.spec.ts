@@ -442,13 +442,29 @@ test('ningún enlace privado aparece en el build', () => {
 	}
 });
 
-test('en táctil la lista de +N se ve sin filtros', async ({ page, isMobile }) => {
+test('en táctil la ficha muestra tres tecnologías y el +N en una sola línea', async ({ page, isMobile }) => {
 	test.skip(!isMobile, 'solo táctil');
 
 	const link = publicLinks.find((item) => item.tech.length > 5) as RawLink;
 	const card = cardOf(page, link);
-	await expect(card.locator('[data-more]')).toBeHidden();
-	await expect(card.locator('.chip:visible')).toHaveCount(link.tech.length);
+	await expect(card.locator('[data-more]')).toHaveText(`+${link.tech.length - 3}`);
+	await expect(card.locator('[data-chips] > .chip:visible')).toHaveCount(4);
+	const row = card.locator('[data-chips]');
+	const { scroll, client } = await row.evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth }));
+	expect(scroll).toBeLessThanOrEqual(client);
+});
+
+test('las fichas del directorio miden lo mismo y sus chips no pasan de una línea', async ({ page, isMobile }) => {
+	test.skip(isMobile, 'en una columna cada ficha mide lo suyo');
+
+	const sizes = await page.locator('[data-card]:not([hidden]) > .card').evaluateAll((cards) =>
+		cards.map((card) => Math.round(card.getBoundingClientRect().height)),
+	);
+	expect(new Set(sizes).size).toBe(1);
+	const overflowing = await page
+		.locator('.chip-row')
+		.evaluateAll((rows) => rows.filter((row) => row.scrollWidth > row.clientWidth + 1).length);
+	expect(overflowing).toBe(0);
 });
 
 test('el final del panel se alcanza con la rueda y la página arriba', async ({ page, isMobile }) => {
