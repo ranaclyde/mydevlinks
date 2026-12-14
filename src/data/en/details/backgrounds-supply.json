@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Backgrounds Supply is a library of backgrounds grouped into collections: handcrafted gradients, AI-generated abstract images and animated backgrounds. Images download as 16:9 PNGs, some of them in 4K, and the animated ones as MP4, one at a time or the whole library as a ZIP.",
+		"The site adds free browser tools, such as a gradient generator that exports up to 1920×1080 with no watermark, and an AI generator that creates new backgrounds in a collection's style in exchange for credits."
+	],
+	"uses": [
+		"Get a background for a landing page hero or a product screenshot without designing it from scratch.",
+		"Use an animated MP4 background behind a site header or in a presentation video.",
+		"Make blog covers, social images or slides with a consistent style."
+	],
+	"caveats": [
+		"The full library is paid; for free there is a pack with the first backgrounds of each collection and the browser tools.",
+		"The license allows commercial use and client work, but not redistributing the files or including them in another pack, template or asset library.",
+		"All sales are final: there are no refunds."
+	],
+	"pricingNote": "Free sample pack; the full library costs 49 USD as a one-time payment and includes the backgrounds added later.",
+	"idealFor": "Anyone who needs eye-catching backgrounds for landing pages, products or social media."
+}

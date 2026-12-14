@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"beUI is a collection of animated components for React and Next.js built with TypeScript, Tailwind CSS and Motion. It is not installed as a package: each component is added as source code with the shadcn CLI, for example with npx shadcn@latest add @beui/bookshelf, and stays in your project for you to change.",
+		"It has a separate version for React Native and Expo, beUI Native, built with Reanimated, Gesture Handler and Uniwind, which you add with npx beui-native add. It also offers an MCP server so AI agents can find and install components."
+	],
+	"uses": [
+		"Add microinteractions to buttons, toasts or lists in a Next.js app without writing the animations by hand.",
+		"Bring the same animations to an Expo mobile app with beUI Native.",
+		"Ask an AI agent to add a specific component through the MCP server or the shadcn registry."
+	],
+	"caveats": [
+		"The project must be set up for shadcn/ui, with Tailwind configured.",
+		"The React Native version is a separate library and needs its own initial setup.",
+		"The beUI Pro blocks, screens and templates are paid and have their own license."
+	],
+	"pricingNote": "The components are free under the MIT license; beUI Pro costs 129 USD a year or from 149 USD as a one-time payment.",
+	"idealFor": "shadcn/ui projects that want animated components on web and mobile."
+}

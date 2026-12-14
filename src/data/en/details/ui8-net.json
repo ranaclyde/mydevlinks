@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"UI8 is a marketplace of design resources made by independent authors: UI kits for Figma and Sketch, coded templates in React or HTML, templates for Framer and Webflow, illustrations, icons, fonts, mockups and 3D models. You buy each product separately, or get the whole catalog of almost 15,000 resources with the All Access Pass. It also has a freebies section with more than 2,500 free resources.",
+		"It also offers an MCP server to connect its library to assistants such as Claude or ChatGPT and use it when designing with AI."
+	],
+	"uses": [
+		"Start from a Figma dashboard UI kit to design a SaaS admin panel before coding it.",
+		"Buy a Next.js or React template to launch a store or a landing page with less work.",
+		"Grab a free set of icons or mockups from the freebies section for a client presentation."
+	],
+	"caveats": [
+		"Most of the catalog is paid, and quality and upkeep depend on each author.",
+		"The license lets you use resources in end products for yourself or clients, but not resell or redistribute them, not even inside another UI kit or template.",
+		"Many products are design files only: check whether they include code before buying."
+	],
+	"pricingNote": "Paid products sold one by one or through an All Access subscription; the freebies section is free.",
+	"idealFor": "People who want to start from a ready-made design or template instead of from scratch."
+}

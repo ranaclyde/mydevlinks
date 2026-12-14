@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"Backgrounds Supply es una biblioteca de fondos agrupados en colecciones: degradados hechos a mano, imágenes abstractas generadas con IA y fondos animados. Las imágenes se descargan en PNG en formato 16:9, una parte en 4K, y los animados en MP4, de a uno o toda la biblioteca en un ZIP.",
+		"El sitio suma herramientas gratis en el navegador, como un generador de degradados que exporta hasta 1920×1080 sin marca de agua, y un generador con IA que crea fondos nuevos con el estilo de una colección a cambio de créditos."
+	],
+	"uses": [
+		"Conseguir el fondo del hero de una landing o de la captura de un producto sin diseñarlo desde cero.",
+		"Usar un fondo animado en MP4 detrás del encabezado de un sitio o en un vídeo de presentación.",
+		"Armar portadas de blog, imágenes para redes o diapositivas con un estilo coherente."
+	],
+	"caveats": [
+		"La biblioteca completa es de pago; gratis hay un pack con los primeros fondos de cada colección y las herramientas del navegador.",
+		"La licencia permite uso comercial y trabajos para clientes, pero no redistribuir los archivos ni incluirlos en otro pack, plantilla o librería de recursos.",
+		"Todas las ventas son finales: no hay reembolsos."
+	],
+	"pricing": "freemium",
+	"pricingNote": "Pack de muestra gratis; la biblioteca completa cuesta 49 USD en pago único e incluye los fondos que se sumen.",
+	"pricingUrl": "https://backgrounds.supply/pricing",
+	"idealFor": "Quien necesita fondos llamativos para landings, productos o redes.",
+	"reviewedAt": "2026-12-14",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-14"
+}

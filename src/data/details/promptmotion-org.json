@@ -1,0 +1,22 @@
+{
+	"whatIs": [
+		"Prompt Motion reúne piezas de motion design creadas con Claude Opus: showreels, lanzamientos de producto, explicativos y animaciones de interfaz. Cada entrada muestra el vídeo, el prompt o la skill que se usó para hacerlo, el modelo y un enlace a la publicación original de quien lo creó. Además de la galería, tiene una biblioteca aparte con más de 1.700 prompts, filtrables por tipo, como motion graphics, escenas 3D o UI motion.",
+		"Sirve para ver qué se puede lograr pidiendo animaciones a una IA y partir de un prompt que ya funcionó, en lugar de escribirlo desde cero."
+	],
+	"uses": [
+		"Buscar un prompt de animación de interfaz para pedirle a Claude la animación de una landing.",
+		"Partir de un prompt de lanzamiento de producto para armar el vídeo promocional de un proyecto.",
+		"Tomar ideas de ritmo y transiciones antes de animar una sección con código."
+	],
+	"caveats": [
+		"Las piezas varían en formato: algunas son un archivo HTML o SVG animado, otras vídeos hechos con Remotion u otras herramientas, y no todas indican cuál se usó.",
+		"Los vídeos y prompts son de sus autores y el sitio no publica una licencia de uso, así que revisa la publicación original antes de reutilizar algo en un proyecto comercial.",
+		"Los prompts se probaron con modelos de Claude; con otra IA el resultado puede cambiar bastante."
+	],
+	"pricing": "free",
+	"pricingNote": "Ver y copiar los prompts es gratis y no pide cuenta.",
+	"idealFor": "Quienes piden animaciones a una IA y buscan prompts que ya funcionaron.",
+	"reviewedAt": "2026-12-11",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-11"
+}

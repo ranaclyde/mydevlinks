@@ -1030,5 +1030,29 @@
 	{
 		"id": "pixabay-com",
 		"description": "Free bank of photos, illustrations, videos and music, with an API to search its content."
+	},
+	{
+		"id": "interior-dev",
+		"description": "Animated React micro-interactions you copy as source code or add with the shadcn CLI."
+	},
+	{
+		"id": "promptmotion-org",
+		"description": "Gallery of animations and videos made with Claude, each with the prompt or skill that produced it."
+	},
+	{
+		"id": "ui8-net",
+		"description": "Marketplace of UI kits, coded templates, icons, fonts and mockups, with a section of free assets."
+	},
+	{
+		"id": "scrollshaders-com",
+		"description": "Animated WebGL shader backgrounds and components, ready as React, HTML or MP4 video."
+	},
+	{
+		"id": "beui-dev",
+		"description": "Animated components for React and React Native that you copy into your project with the shadcn CLI."
+	},
+	{
+		"id": "backgrounds-supply",
+		"description": "Library of gradient and abstract backgrounds as PNG images, plus animated backgrounds as MP4."
 	}
 ]
