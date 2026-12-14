@@ -75,6 +75,7 @@ Si un dato (licencia, qué es gratis, cifras como "más de 200 componentes") no 
 - **`tech`:** solo las tecnologías con las que el recurso **funciona de verdad**: el framework de los componentes, el lenguaje del código que entrega o con el que se integra. La lista es cerrada (`TECHS` en `src/lib/links.ts`). Si el recurso no depende de ninguna, como una galería o un editor de imágenes, va vacía. Una tecnología nueva solo se suma a `TECHS` si hace falta de verdad, y se avisa en el PR.
 - **`tags`:** solo en galerías de inspiración (`inspiration`), y en ellas es obligatorio. Dice qué muestra la galería: `websites`, `landing-pages`, `sections`, `app-ui`, `motion`, `visual-styles`, `design-systems` o `branding`. Pueden ser varias.
 - **`status`:** `active`. `outdated` y `down` son para enlaces que ya estaban y envejecieron, no para agregar uno nuevo.
+- **`addedAt`:** lo deja el script con la fecha de hoy; no se cambia después.
 - **`featured`:** no lo pongas. Lo decide quien mantiene el sitio.
 
 | `category` | Nombre en el sitio | Qué va |
@@ -182,6 +183,7 @@ El mensaje sigue el formato del repo: `feat:`, `fix:` o `refactor:`, y una descr
 
 - [ ] Entra en la colección y no repite otro enlace.
 - [ ] `links.json`: nombre de marca, descripción de 120 caracteres como máximo, categoría, tecnologías reales y `tags` si es una galería.
+- [ ] `addedAt` con la fecha de hoy, tal como lo dejó el script.
 - [ ] Detalle con los datos sacados del sitio de hoy, sin frases copiadas, con `pricingUrl` si no es `free`.
 - [ ] Logo revisado, o ausente a propósito.
 - [ ] Captura revisada, limpia y con `screenshotAt`, o ausente y avisada.

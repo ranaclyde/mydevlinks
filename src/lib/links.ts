@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { isoDate } from './details';
 
 export const CATEGORIES = [
 	'components',
@@ -70,6 +71,8 @@ export const linkSchema = z
 		id: z.string(),
 		name: z.string(),
 		url: z.url(),
+		/** Fecha en que se sumó al sitio; ordena las novedades. */
+		addedAt: isoDate,
 		description: z.string().optional(),
 		category: z.enum(CATEGORIES),
 		tech: z.array(z.enum(TECHS)),

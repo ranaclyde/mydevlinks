@@ -1,5 +1,7 @@
-/** Tecnologías visibles en una ficha antes de resumirlas en "+N". */
-export const VISIBLE_TECH = 5;
+import { ADDED_DAYS, ADDED_RANGES, type AddedRange } from './news';
+
+/** Chips visibles en una ficha antes de resumirlas en "+N": con su ancho fijo, entran en una línea. */
+export const VISIBLE_TECH = 3;
 /** Tecnologías del panel antes de "Ver las N". */
 export const TOP_TECHS = 12;
 
@@ -47,7 +49,13 @@ export interface FilterItem {
 	url?: string;
 	/** Precio de su ficha; sin ficha no lo tiene. */
 	pricing?: string;
+	/** Días desde que se agregó; sin ella no entra en ningún rango de "Agregados". */
+	ageDays?: number;
 }
+
+/** Orden del listado; la relevancia es el orden original y no va en la URL. */
+export const SORT_MODES = ['relevance', 'recent', 'name'] as const;
+export type SortMode = (typeof SORT_MODES)[number];
 
 export interface FilterState {
 	query: string;
@@ -57,6 +65,10 @@ export interface FilterState {
 	tag?: string | null;
 	/** Precios marcados: basta con tener uno de ellos. */
 	pricing?: string[];
+	/** Rango de alta: solo los agregados en los últimos N días. */
+	added?: AddedRange | null;
+	/** No filtra: solo cambia el orden de las fichas. */
+	sort?: SortMode;
 }
 
 interface Segment {
@@ -201,7 +213,7 @@ function prose(item: FilterItem): string {
 function matcher(
 	state: FilterState,
 	techs: string[],
-	ignore: { category?: boolean; tag?: boolean; pricing?: boolean } = {},
+	ignore: { category?: boolean; tag?: boolean; pricing?: boolean; added?: boolean } = {},
 ) {
 	const prices = state.pricing ?? [];
 	const { techs: typed, words } = splitQuery(state.query, techs);
@@ -212,6 +224,7 @@ function matcher(
 		if (!ignore.category && state.category && item.category !== state.category) return false;
 		if (!ignore.tag && state.tag && !(item.tags ?? []).includes(state.tag)) return false;
 		if (!ignore.pricing && prices.length > 0 && !prices.includes(item.pricing ?? '')) return false;
+		if (!ignore.added && state.added && !withinRange(item, state.added)) return false;
 		if (!state.tech.every((tech) => item.tech.includes(tech))) return false;
 		const mentioned = mentions.every(
 			({ tech, forms }) =>
@@ -222,6 +235,10 @@ function matcher(
 		const text = haystack(item);
 		return wordTests.every((test) => test(text));
 	};
+}
+
+function withinRange(item: FilterItem, range: AddedRange): boolean {
+	return item.ageDays !== undefined && item.ageDays < ADDED_DAYS[range];
 }
 
 export function matches(item: FilterItem, state: FilterState, techs: string[] = []): boolean {
@@ -280,4 +297,16 @@ export function pricingCounts(
 		if (item.pricing) counts[item.pricing] = (counts[item.pricing] ?? 0) + 1;
 	}
 	return counts;
+}
+
+/** Enlaces por rango de alta con los demás filtros: elegir uno reemplaza al anterior, así que se ignora el propio. */
+export function addedCounts(
+	items: FilterItem[],
+	state: FilterState,
+	techs: string[],
+): Record<AddedRange, number> {
+	const base = items.filter(matcher(state, techs, { added: true }));
+	return Object.fromEntries(
+		ADDED_RANGES.map((range) => [range, base.filter((item) => withinRange(item, range)).length]),
+	) as Record<AddedRange, number>;
 }

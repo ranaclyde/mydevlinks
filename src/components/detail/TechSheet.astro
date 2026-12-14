@@ -25,7 +25,7 @@ const action =
 		<dt class={term}>{t.price}</dt>
 		<dd>
 			<span
-				class="price inline-flex items-center px-1.5 py-0.5 font-mono text-[11px] font-semibold tracking-[.06em] uppercase"
+				class="price font-mono text-xs"
 				data-price={detail.pricing}
 			>
 				{t.pricing[detail.pricing]}
@@ -50,6 +50,8 @@ const action =
 		<dd>{detail.idealFor}</dd>
 		<dt class={term}>{t.category}</dt>
 		<dd><a class={action} href={categoryHref}>{t.categories[link.category]}</a></dd>
+		<dt class={term}>{t.addedAt}</dt>
+		<dd class="font-mono text-xs">{formatDate(link.addedAt, t.dateLocale)}</dd>
 	</dl>
 	<p class="border-line mt-3.5 border-t border-dashed pt-3 text-[13px]">
 		{t.lastReview} <span class="font-mono text-xs">{formatDate(detail.reviewedAt, t.dateLocale)}</span>

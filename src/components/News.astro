@@ -1,0 +1,212 @@
+---
+import { localizePath, toLocale, useTranslations } from '../i18n/ui';
+import { formatDate, type Detail } from '../lib/details';
+import type { Link } from '../lib/links';
+import { latestBatch } from '../lib/news';
+import { linkPath } from '../lib/seo';
+import { stateToSearch } from '../lib/url-state';
+
+interface Props {
+	links: Link[];
+	/** Precio de cada enlace con ficha, por id. */
+	pricingById: Map<string, Detail['pricing']>;
+	/** Enlaces agregados en los últimos 30 días, con la fecha del build; el cliente lo recalcula. */
+	monthCount: number;
+}
+
+const { links, pricingById, monthCount } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+const groups = latestBatch(links);
+const batch = groups.flatMap((group) => group.links);
+const latest = groups[0]?.date ?? '';
+const oldest = groups[groups.length - 1]?.date ?? '';
+
+const format = (date: string) => formatDate(date, t.dateLocale);
+const weekday = new Intl.DateTimeFormat(t.dateLocale, { weekday: 'long', timeZone: 'UTC' });
+// "Lunes · 14 dic 2026": día de la semana con mayúscula inicial y la fecha absoluta.
+function groupLabel(date: string): string {
+	const day = weekday.format(new Date(date));
+	return `${day.charAt(0).toUpperCase()}${day.slice(1)} · ${format(date)}`;
+}
+
+const summary =
+	latest === oldest ? t.newsSummaryOn(batch.length, latest) : t.newsSummary(batch.length, oldest, latest);
+const SHOWN_NAMES = 3;
+const names = t.newsMore(
+	batch.slice(0, SHOWN_NAMES).map((link) => link.name),
+	Math.max(0, batch.length - SHOWN_NAMES),
+);
+// Los del último mes, los más nuevos primero.
+const monthHref = `${localizePath('/', locale)}${stateToSearch({ query: '', category: null, tech: [], added: 'month', sort: 'recent' })}#resultados`;
+const initialOf = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
+---
+
+{
+	batch.length > 0 && (
+		<section class="news" aria-labelledby="novedades">
+			<details class="bg-surface border-line border" data-news data-latest={latest} open>
+				<summary class="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5">
+					<h2 class="text-ink text-lg leading-tight font-semibold" id="novedades">
+						{t.news}
+					</h2>
+					<span class="text-muted block min-w-0 flex-[1_1_16em] text-sm">
+						{summary}
+						<span class="news-names">: {names}</span>
+					</span>
+					<span class="news-toggle text-accent ml-auto font-mono text-xs font-medium whitespace-nowrap">
+						<span class="news-show">
+							{t.newsShow} <span aria-hidden="true">▾</span>
+						</span>
+						<span class="news-hide">
+							{t.newsHide} <span aria-hidden="true">▴</span>
+						</span>
+					</span>
+				</summary>
+
+				<div class="flex flex-col gap-4 px-4 pt-1 pb-4">
+					{groups.map((group) => (
+						<div class="flex flex-col gap-2.5" data-news-group>
+							<h3 class="text-muted border-line border-b border-dashed pb-1.5 font-mono text-[11px] font-medium tracking-[.06em] uppercase">
+								<time datetime={group.date}>{groupLabel(group.date)}</time>
+							</h3>
+							<ul class="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] gap-2 p-0">
+								{group.links.map((link) => {
+									const pricing = pricingById.get(link.id);
+									return (
+										<li>
+											{/* Fondo bg-bg y no bg-plate: en oscuro la placa es clara (es para logos) y el texto no se leería. */}
+											<a
+												class="news-item bg-bg border-line text-ink flex h-full items-center gap-2.5 border px-2.5 py-2 no-underline"
+												href={localizePath(linkPath(link.id), locale)}
+												data-news-item
+											>
+												<span
+													class="bg-plate border-line relative grid size-8 flex-none place-items-center overflow-hidden border"
+													aria-hidden="true"
+												>
+													<span class="text-plate-ink font-mono text-sm font-semibold">{initialOf(link.name)}</span>
+													{link.logo && (
+														<img
+															class="bg-plate absolute inset-0 size-full object-contain p-1"
+															src={link.logo}
+															alt=""
+															width="32"
+															height="32"
+															loading="lazy"
+															decoding="async"
+															onerror="this.remove()"
+														/>
+													)}
+												</span>
+												<span class="flex min-w-0 flex-1 flex-col">
+													<span class="news-name line-clamp-2 text-sm leading-snug font-semibold wrap-anywhere">{link.name}</span>
+													<span class="text-muted truncate font-mono text-[11px]">{t.categories[link.category]}</span>
+												</span>
+												{pricing && (
+													<span class="price font-mono text-[11px]" data-price={pricing}>
+														<span class="sr-only">{t.priceLabel}</span>
+														{t.pricing[pricing]}
+													</span>
+												)}
+											</a>
+										</li>
+									);
+								})}
+							</ul>
+						</div>
+					))}
+					{/* Sin JavaScript no hay filtros: el enlace no llevaría a la lista prometida. */}
+					<a
+						class="text-accent w-fit text-sm font-medium underline-offset-3 hover:underline"
+						href={monthHref}
+						hidden={monthCount === 0}
+						data-news-month
+						data-needs-js
+					>
+						<span data-news-month-label>{t.newsSeeMonth(monthCount)}</span> <span aria-hidden="true">→</span>
+					</a>
+				</div>
+			</details>
+			<script is:inline>
+				// Decide antes de pintar si arranca abierta, según lo guardado en toolshelf:news.
+				(function () {
+					var news = document.currentScript && document.currentScript.previousElementSibling;
+					if (!news) return;
+					var KEY = 'toolshelf:news';
+					var latest = news.getAttribute('data-latest') || '';
+					// Fuera del try: sin localStorage vale igual el estado por defecto según el ancho.
+					var narrow = matchMedia('(max-width: 47.99rem)').matches;
+					var saved = null;
+					try {
+						var raw = localStorage.getItem(KEY);
+						saved = raw ? JSON.parse(raw) : null;
+					} catch (error) {
+						// Sin localStorage (o con un valor roto) se usa el estado por defecto.
+						saved = null;
+					}
+					if (saved && saved.collapsed === true) {
+						if (String(saved.latest) >= latest) news.open = false;
+						else {
+							try {
+								localStorage.removeItem(KEY);
+							} catch (error) {
+								// Nada que olvidar si no se puede escribir.
+							}
+						}
+					} else if (!saved || saved.collapsed !== false) {
+						if (narrow) news.open = false;
+					}
+					// Solo se guardan los cambios del usuario, no el estado inicial.
+					var state = news.open;
+					news.addEventListener('toggle', function () {
+						if (news.open === state) return;
+						state = news.open;
+						try {
+							localStorage.setItem(KEY, JSON.stringify({ collapsed: !state, latest: latest }));
+						} catch (error) {
+							// Sin localStorage la elección dura hasta recargar.
+						}
+					});
+				})();
+			</script>
+		</section>
+	)
+}
+
+<style>
+	.news summary {
+		list-style: none;
+	}
+
+	.news summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.news summary:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: -2px;
+	}
+
+	.news details[open] .news-show,
+	.news details:not([open]) .news-hide,
+	.news details[open] .news-names {
+		display: none;
+	}
+
+	.news-item:hover .news-name {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+	}
+
+	.news-item:hover {
+		border-color: var(--line-strong);
+	}
+
+	.news-item:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 1px;
+	}
+</style>

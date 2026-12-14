@@ -9,7 +9,15 @@ const known = {
 	tags: ['websites'],
 	pricing: ['free', 'freemium', 'paid'],
 };
-const empty: FilterState = { query: '', category: null, tech: [], tag: null, pricing: [] };
+const empty: FilterState = {
+	query: '',
+	category: null,
+	tech: [],
+	tag: null,
+	pricing: [],
+	added: null,
+	sort: 'relevance',
+};
 
 describe('estado en la URL', () => {
 	it('sobrevive a la ida y vuelta', () => {
@@ -19,12 +27,14 @@ describe('estado en la URL', () => {
 			tech: ['Tailwind', 'shadcn/ui'],
 			tag: null,
 			pricing: ['free', 'freemium'],
+			added: 'week',
+			sort: 'name',
 		};
 		expect(stateFromSearch(stateToSearch(state), known)).toEqual(state);
 	});
 
 	it('conserva el tipo de galería', () => {
-		const state: FilterState = { query: '', category: GALLERY, tech: [], tag: 'websites', pricing: [] };
+		const state: FilterState = { ...empty, category: GALLERY, tag: 'websites' };
 		expect(stateFromSearch(stateToSearch(state), known)).toEqual(state);
 	});
 
@@ -47,5 +57,19 @@ describe('estado en la URL', () => {
 			...empty,
 			category: 'components',
 		});
+	});
+
+	it('guarda el rango de alta y el orden', () => {
+		const search = stateToSearch({ ...empty, added: 'month', sort: 'recent' });
+		expect(search).toContain('added=month&sort=recent');
+		expect(stateFromSearch(search, known)).toEqual({ ...empty, added: 'month', sort: 'recent' });
+	});
+
+	it('la relevancia es el orden por defecto y no va en la URL', () => {
+		expect(stateToSearch({ ...empty, sort: 'relevance' })).toBe('');
+	});
+
+	it('descarta rangos y órdenes desconocidos', () => {
+		expect(stateFromSearch('?added=year&sort=foo', known)).toEqual({ ...empty, added: null, sort: 'relevance' });
 	});
 });

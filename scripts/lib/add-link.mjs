@@ -33,13 +33,14 @@ export function findDuplicates(url, id, links) {
 /**
  * Entrada nueva de `src/data/links.json`. `description` y `category` quedan vacías a propósito:
  * el build y `pnpm test` fallan hasta completarlas.
- * @param {{ id: string; name: string; url: string; logo?: string }} link
+ * @param {{ id: string; name: string; url: string; logo?: string; addedAt: string }} link
  */
-export function linkSkeleton({ id, name, url, logo }) {
+export function linkSkeleton({ id, name, url, logo, addedAt }) {
 	return {
 		id,
 		name,
 		url,
+		addedAt,
 		description: '',
 		category: '',
 		tech: [],

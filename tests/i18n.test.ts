@@ -57,6 +57,7 @@ describe('localize', () => {
 		id: 'x',
 		name: 'X',
 		url: 'https://x.dev/',
+		addedAt: '2026-12-14',
 		description: 'Descripción',
 		category: 'serverless',
 		tech: [],

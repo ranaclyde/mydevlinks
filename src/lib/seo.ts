@@ -36,3 +36,8 @@ export function metaDescription(base: string, extra: string): string {
 export function jsonLd(data: unknown): string {
 	return JSON.stringify(data).replace(/</g, '\\u003c');
 }
+
+/** Escapa el texto para ponerlo dentro de un XML. */
+export function escapeXml(value: string): string {
+	return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}

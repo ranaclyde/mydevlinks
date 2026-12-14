@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import links from '../src/data/links.json';
 import {
 	activeTechs,
+	addedCounts,
 	categoryCounts,
 	pricingCounts,
 	facetCounts,
@@ -474,5 +475,27 @@ describe('precio', () => {
 		expect(pricingCounts(items, state, TECHS)).toEqual({ free: 1, freemium: 1, paid: 1 });
 		const comps = { ...state, category: 'components' };
 		expect(pricingCounts(items, comps, TECHS)).toEqual({ freemium: 1, paid: 1 });
+	});
+});
+
+describe('agregados', () => {
+	const conEdad = (ageDays: number) => ({ ...motion, name: `Hace ${ageDays}`, ageDays });
+
+	it('"Últimos 7 días" acepta 6 días y rechaza 7', () => {
+		const state = { ...empty, added: 'week' as const };
+		expect(matches(conEdad(6), state, TECHS)).toBe(true);
+		expect(matches(conEdad(7), state, TECHS)).toBe(false);
+	});
+
+	it('un enlace sin antigüedad no pasa ningún rango', () => {
+		expect(matches(motion, { ...empty, added: 'week' as const }, TECHS)).toBe(false);
+		expect(matches(motion, { ...empty, added: 'month' as const }, TECHS)).toBe(false);
+		expect(matches(motion, { ...empty, added: null }, TECHS)).toBe(true);
+	});
+
+	it('addedCounts cuenta por rango e ignora el rango marcado', () => {
+		const items = [0, 5, 20, 40].map(conEdad);
+		expect(addedCounts(items, { ...empty, added: 'week' as const }, TECHS)).toEqual({ week: 2, month: 3 });
+		expect(addedCounts(items, { ...empty, category: 'components' }, TECHS)).toEqual({ week: 0, month: 0 });
 	});
 });

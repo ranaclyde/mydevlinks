@@ -5,6 +5,7 @@ const base = {
 	id: 'astro',
 	name: 'Astro',
 	url: 'https://astro.build',
+	addedAt: '2026-12-14',
 	description: 'Framework web para sitios de contenido.',
 	category: 'components',
 	tech: ['Astro'],

@@ -1,5 +1,6 @@
 import type { PRICING } from '../lib/details';
 import type { CATEGORIES, GALLERY_TAGS, STATUSES } from '../lib/links';
+import { formatDay, formatRange, rangeParts } from '../lib/news';
 
 /** Idiomas del sitio, en el mismo orden que `i18n.locales` de astro.config.mjs. */
 export const LOCALES = ['es', 'en'] as const;
@@ -56,6 +57,12 @@ const es = {
 	allCategories: 'Todas',
 	galleryType: 'Tipo de galería',
 	allTypes: 'Todos los tipos',
+	added: 'Agregados',
+	addedAll: 'Todos',
+	addedWeek: 'Últimos 7 días',
+	addedMonth: 'Últimos 30 días',
+	sortBy: 'Ordenar',
+	sort: { relevance: 'Relevancia', recent: 'Más recientes', name: 'A–Z' },
 	price: 'Precio',
 	priceHint: 'basta con uno',
 	technologies: 'Tecnologías',
@@ -72,12 +79,14 @@ const es = {
 	removeCategory: (name: string) => `Quitar categoría ${name}`,
 	removeType: (name: string) => `Quitar tipo ${name}`,
 	removePrice: (name: string) => `Quitar precio ${name}`,
+	removeAdded: (name: string) => `Quitar agregados: ${name}`,
 	removeTech: (name: string) => `Quitar ${name}`,
 	emptyIntro: 'Ningún enlace coincide',
 	emptyWith: (text: string) => `con «${text}»`,
 	emptyIn: (name: string) => `en ${name}`,
 	emptyOfType: (name: string) => `de tipo ${name}`,
 	emptyTechs: (list: string) => `con ${list}`,
+	emptyAdded: { week: 'agregado en los últimos 7 días', month: 'agregado en los últimos 30 días' },
 	or: 'o',
 	and: 'y',
 
@@ -174,6 +183,29 @@ const es = {
 		down: 'Caído',
 	} satisfies Record<Status, string>,
 	unverified: 'Sin verificar',
+	isNew: 'Nuevo',
+	addedOn: (date: string) => `Agregado el ${date}`,
+	addedAt: 'Agregado',
+	news: 'Novedades',
+	newsFeedTitle: 'Novedades',
+	rssLabel: 'Suscribirse por RSS',
+	/** `from` y `to` en `YYYY-MM-DD`: "6 agregados entre el 11 y el 14 dic". */
+	newsSummary: (count: number, from: string, to: string) => {
+		const [start, end] = rangeParts(from, to, 'es');
+		return `${count} ${count === 1 ? 'agregado' : 'agregados'} entre el ${start} y el ${end}`;
+	},
+	/** `date` en `YYYY-MM-DD`: "3 agregados el 14 dic". */
+	newsSummaryOn: (count: number, date: string) =>
+		`${count} ${count === 1 ? 'agregado' : 'agregados'} el ${formatDay(date, 'es')}`,
+	newsMore: (names: string[], rest: number) =>
+		rest > 0
+			? `${names.join(', ')} y ${rest} más`
+			: names.length > 1
+				? `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}`
+				: names.join(''),
+	newsShow: 'Mostrar',
+	newsHide: 'Minimizar',
+	newsSeeMonth: (count: number) => `Ver los ${count} de los últimos 30 días`,
 	dateLocale: 'es',
 };
 
@@ -207,6 +239,12 @@ const en: Dictionary = {
 	allCategories: 'All',
 	galleryType: 'Gallery type',
 	allTypes: 'All types',
+	added: 'Added',
+	addedAll: 'All',
+	addedWeek: 'Last 7 days',
+	addedMonth: 'Last 30 days',
+	sortBy: 'Sort by',
+	sort: { relevance: 'Relevance', recent: 'Newest', name: 'A–Z' },
 	price: 'Price',
 	priceHint: 'any of them',
 	technologies: 'Technologies',
@@ -223,12 +261,14 @@ const en: Dictionary = {
 	removeCategory: (name) => `Remove category ${name}`,
 	removeType: (name) => `Remove type ${name}`,
 	removePrice: (name) => `Remove price ${name}`,
+	removeAdded: (name) => `Remove added: ${name}`,
 	removeTech: (name) => `Remove ${name}`,
 	emptyIntro: 'No link matches',
 	emptyWith: (text) => `“${text}”`,
 	emptyIn: (name) => `in ${name}`,
 	emptyOfType: (name) => `of type ${name}`,
 	emptyTechs: (list) => `with ${list}`,
+	emptyAdded: { week: 'added in the last 7 days', month: 'added in the last 30 days' },
 	or: 'or',
 	and: 'and',
 
@@ -324,6 +364,23 @@ const en: Dictionary = {
 		down: 'Down',
 	},
 	unverified: 'Unverified',
+	isNew: 'New',
+	addedOn: (date: string) => `Added ${date}`,
+	addedAt: 'Added',
+	news: "What's new",
+	newsFeedTitle: "What's new",
+	rssLabel: 'Subscribe via RSS',
+	newsSummary: (count, from, to) => `${count} added ${formatRange(from, to, 'en')}`,
+	newsSummaryOn: (count, date) => `${count} added on ${formatDay(date, 'en')}`,
+	newsMore: (names, rest) =>
+		rest > 0
+			? `${names.join(', ')} and ${rest} more`
+			: names.length > 1
+				? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+				: names.join(''),
+	newsShow: 'Show',
+	newsHide: 'Minimize',
+	newsSeeMonth: (count) => `See the ${count} from the last 30 days`,
 	dateLocale: 'en',
 };
 

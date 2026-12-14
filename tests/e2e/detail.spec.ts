@@ -223,3 +223,10 @@ test('sin JavaScript la página de categoría muestra sus enlaces y lleva al res
 	expect(await others.count()).toBe(new Set(publicLinks.map((other) => other.category)).size - 1);
 	await context.close();
 });
+
+test('la ficha técnica muestra la fecha de alta', async ({ page }) => {
+	await page.goto('/tool/beui-dev');
+	const row = page.locator('dt', { hasText: /^Agregado$/ });
+	await expect(row).toBeVisible();
+	await expect(row.locator('xpath=following-sibling::dd[1]')).toHaveText('14 dic 2026');
+});
