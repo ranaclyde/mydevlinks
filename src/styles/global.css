@@ -174,8 +174,8 @@ html {
 	scrollbar-color: var(--line-strong) transparent;
 	/* El lugar de la barra queda reservado: una página corta y una larga tienen el mismo ancho y las mismas columnas. */
 	scrollbar-gutter: stable;
-	/* Alto mínimo de las fichas del directorio en tablet y escritorio: la de contenido más alto (nombre, dos líneas de descripción y una fila de chips). */
-	--card-min-h: 161px;
+	/* Alto mínimo de las fichas del directorio en tablet y escritorio: nombre, cuatro líneas de descripción y una fila de chips. */
+	--card-min-h: 202px;
 }
 
 /* El encabezado fijo no debe tapar lo que recibe el foco o un ancla. */
