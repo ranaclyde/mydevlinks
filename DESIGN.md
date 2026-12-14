@@ -342,7 +342,9 @@ La ficha es el componente central: un enlace completo con cuatro zonas en grilla
 - **Sombra:** ninguna (ver Elevation & Depth).
 - **Borde:** 1 px de Línea; Línea fuerte en hover e índigo con foco, con una transición de 120 ms.
 - **Padding interno:** 14 px arriba y a la izquierda, 16 px a la derecha, 12 px abajo.
-- **Contenido:** placa de 40 px; nombre con flecha; dominio; sello opcional; descripción; y chips bajo una línea punteada.
+- **Contenido:** placa de 40 px; nombre con flecha; dominio y precio; sello de aviso o nota "Nuevo" opcional; descripción; y chips bajo una línea punteada.
+- **Precio:** es un dato, no un aviso. Va en mono junto al dominio, separado por "·", con un punto de 6 px del color del precio (verde, ámbar o rosa) y la palabra en tinta. Nunca en caja.
+- **Nuevo:** nota en índigo, mono de 10,5 px en mayúsculas, sin caja, fondo ni icono, durante 14 días desde el alta. No aparece si la ficha tiene un sello de aviso.
 - **Destinos:** la ficha lleva a la página de detalle (enlace estirado); la flecha junto al nombre es un destino aparte que abre la web en otra pestaña (24 px con puntero, 40 px en táctil).
 - **Hover:** el nombre se subraya y la flecha pasa a índigo y se mueve 1 px en diagonal.
 - **Destacada** (`featured`): aparece primero en la grilla, con un tinte índigo que nace en el borde y se apaga hacia el centro, y una estrella índigo de 9 px metida en el corte. No lleva sello; la palabra "Destacado" queda solo para lectores de pantalla. Es la única excepción a la regla del acento útil, decidida por el autor.
@@ -366,7 +368,7 @@ Cada enlace tiene su página en `/tool/<id>`, generada en el build y legible com
 
 - **Ancho:** contenido centrado de hasta 1160 px, con 20 px de margen lateral (16 px por debajo de 48rem). La prosa llega hasta 68ch.
 - **Estructura:** ruta en mono de 12 px ("← Directorio / categoría / nombre"); cabecera en ficha con placa de 64 px, nombre como `h1` de 26 px, dominio, sellos, descripción, botón primario "Visitar <dominio>", botón secundario "Volver al directorio" y chips bajo línea punteada: se ven 4 y un botón "+N" punteado despliega el resto en línea (sin JavaScript se ven todos). Debajo, dos columnas: captura y secciones ("¿Qué es?", "Casos de uso" numerados, "Qué revisar antes de elegirlo" con filete izquierdo de Línea fuerte), y a la derecha la ficha técnica de 300 px. Al final, las alternativas en la grilla del directorio.
-- **Ficha técnica:** ficha en Hoja (nunca en Marco) con precio como sello, enlace a precios, "Ideal para", categoría y "Última revisión". La cabecera y la ficha técnica no se accionan, así que llevan `.card-static` y su borde no cambia en hover. Desde 48rem y con al menos 600 px de alto acompaña el scroll (`sticky`, 78 px bajo el encabezado).
+- **Ficha técnica:** ficha en Hoja (nunca en Marco) con el precio como en la ficha (punto y palabra), enlace a precios, "Ideal para", categoría y "Última revisión". La cabecera y la ficha técnica no se accionan, así que llevan `.card-static` y su borde no cambia en hover. Desde 48rem y con al menos 600 px de alto acompaña el scroll (`sticky`, 78 px bajo el encabezado).
 - **Aviso de contenido generado:** recuadro con borde punteado de Línea fuerte, texto apagado de 12.5 px e interrogación: "Descripción generada a partir del sitio". Aparece mientras el autor no revisa el texto a mano.
 - **Captura:** marco de Línea con barra superior mono (dominio y "Captura del <fecha>"). Si el enlace está caído y no hay captura, un recuadro punteado de Línea fuerte dice "El sitio no responde; no hay captura".
 - **Volver:** "← Directorio" y "Volver al directorio" apuntan a `/`; con JavaScript, si se llegó desde el directorio, vuelven en el historial y conservan los filtros.
@@ -394,6 +396,8 @@ Cada categoría tiene su página en `/category/<id>`, generada en el build y leg
 
 **La regla del aviso triple.** Todo aviso combina palabra, icono y color. Un estado nunca se comunica solo con color.
 
+**La regla de la caja.** En una ficha solo los avisos (Antiguo, Caído, Sin verificar) van en caja. Los datos (precio) y las notas (Nuevo) van como texto, para que un aviso nunca compita con ellos.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -410,7 +414,7 @@ Cada categoría tiene su página en `/category/<id>`, generada en el build y leg
 - **No** uses el índigo como decoración ni introduzcas un segundo acento.
 - **No** uses el color de marco fuera del encabezado y el panel lateral.
 - **No** oscurezcas el marco en tema claro: un marco oscuro sobre campo claro resulta agresivo.
-- **No** uses el ámbar o el rojo fuera de los sellos de aviso.
+- **No** uses el ámbar o el rojo fuera de los sellos de aviso, salvo en el punto de 6 px que acompaña al precio.
 - **No** pongas un logo directamente sobre la ficha.
 - **No** dependas del hover en táctil para mostrar tecnologías.
 - **No** apliques el corte de esquina a componentes que no sean fichas o la marca.

@@ -365,31 +365,38 @@ html:not([data-js]) [data-app] {
 
 	/* Precio junto al dominio: fijo, para que un dominio largo se corte antes que él. */
 	.price {
+		display: inline-flex;
 		flex: none;
-		border: 1px solid var(--line);
-		padding: 0 5px;
+		align-items: center;
+		gap: 5px;
 		color: var(--ink);
 		line-height: 1.45;
 		white-space: nowrap;
 	}
 
-	/* Un color por precio: verde gratis, ámbar freemium, rojo de pago. */
-	.price[data-price='free'] {
-		border-color: color-mix(in srgb, var(--free) 45%, transparent);
-		background: var(--free-bg);
-		color: var(--free);
+	/*
+	 * El precio es un dato, no un aviso: va como texto y su color vive solo en un punto,
+	 * igual que en el filtro del panel. Las cajas de color quedan para los sellos de aviso.
+	 */
+	.price::before {
+		content: '';
+		flex: none;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--line-strong);
 	}
 
-	.price[data-price='freemium'] {
-		border-color: color-mix(in srgb, var(--freemium) 45%, transparent);
-		background: var(--freemium-bg);
-		color: var(--freemium);
+	.price[data-price='free']::before {
+		background: var(--free);
 	}
 
-	.price[data-price='paid'] {
-		border-color: color-mix(in srgb, var(--paid) 45%, transparent);
-		background: var(--paid-bg);
-		color: var(--paid);
+	.price[data-price='freemium']::before {
+		background: var(--freemium);
+	}
+
+	.price[data-price='paid']::before {
+		background: var(--paid);
 	}
 
 	/* Sobre el enlace estirado de la ficha, para que el puntero lo alcance. */

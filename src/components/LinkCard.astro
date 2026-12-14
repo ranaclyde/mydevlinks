@@ -112,6 +112,9 @@ const text = verified ? description : down ? t.noDescriptionDown : t.noDescripti
 				<span class="mt-0.5 flex min-w-0 items-center gap-1.5 font-mono text-[11px] tracking-[.02em]">
 					<span class="text-muted truncate">{domainOf(url)}</span>
 					{pricing && (
+						<span class="text-muted" aria-hidden="true">·</span>
+					)}
+					{pricing && (
 						<span class="price" data-price={pricing}>
 							<span class="sr-only">{t.priceLabel}</span>
 							{t.pricing[pricing]}
