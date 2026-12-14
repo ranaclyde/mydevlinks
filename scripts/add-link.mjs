@@ -66,8 +66,8 @@ if (site.status === 'redirect' && !values.force) {
 }
 
 const name = values.name ?? (site.title.split(/\s+[|·–—:-]\s+/)[0].trim() || id);
-const link = linkSkeleton({ id, name, url, logo: site.logo ?? undefined });
 const today = new Date().toISOString().slice(0, 10);
+const link = linkSkeleton({ id, name, url, logo: site.logo ?? undefined, addedAt: today });
 
 writeJson(LINKS, [...links, link]);
 writeJson(LINKS_EN, [...readJson(LINKS_EN), { id, description: '' }]);

@@ -2,7 +2,7 @@ import { z } from 'astro/zod';
 
 export const PRICING = ['free', 'freemium', 'paid'] as const;
 
-const isoDate = z
+export const isoDate = z
 	.string()
 	.regex(/^\d{4}-\d{2}-\d{2}$/, 'Fecha ISO YYYY-MM-DD')
 	.refine((s) => !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s, {

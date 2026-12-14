@@ -48,11 +48,12 @@ describe('findDuplicates', () => {
 
 describe('esqueletos', () => {
 	it('el enlace queda verificado, público y con los campos por completar vacíos', () => {
-		const link = linkSkeleton({ id: 'nuevo-dev', name: 'Nuevo', url: 'https://nuevo.dev/', logo: '/logos/nuevo-dev.svg' });
+		const link = linkSkeleton({ id: 'nuevo-dev', name: 'Nuevo', url: 'https://nuevo.dev/', logo: '/logos/nuevo-dev.svg', addedAt: '2026-12-14' });
 		expect(link).toEqual({
 			id: 'nuevo-dev',
 			name: 'Nuevo',
 			url: 'https://nuevo.dev/',
+			addedAt: '2026-12-14',
 			description: '',
 			category: '',
 			tech: [],
@@ -63,8 +64,12 @@ describe('esqueletos', () => {
 		});
 	});
 
+	it('addedAt queda escrito en el enlace', () => {
+		expect(linkSkeleton({ id: 'x', name: 'X', url: 'https://x.dev/', addedAt: '2026-12-14' }).addedAt).toBe('2026-12-14');
+	});
+
 	it('sin logo no lleva el campo', () => {
-		expect(linkSkeleton({ id: 'a', name: 'A', url: 'https://a.dev/' })).not.toHaveProperty('logo');
+		expect(linkSkeleton({ id: 'a', name: 'A', url: 'https://a.dev/', addedAt: '2026-12-14' })).not.toHaveProperty('logo');
 	});
 
 	it('el detalle trae la forma que pide el esquema y la fecha de hoy', () => {

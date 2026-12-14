@@ -16,6 +16,12 @@ describe('links.json', () => {
 		expect(errors).toEqual([]);
 	});
 
+	it('cada enlace tiene addedAt entre el 2026-10-29 y hoy', () => {
+		const hoy = new Date().toISOString().slice(0, 10);
+		const fuera = links.filter((l) => !(l.addedAt >= '2026-10-29' && l.addedAt <= hoy)).map((l) => l.id);
+		expect(fuera).toEqual([]);
+	});
+
 	it('id y url son únicos', () => {
 		expect(new Set(links.map((l) => l.id)).size).toBe(links.length);
 		expect(new Set(links.map((l) => l.url)).size).toBe(links.length);
