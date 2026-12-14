@@ -185,6 +185,19 @@ const es = {
 	isNew: 'Nuevo',
 	addedOn: (date: string) => `Agregado el ${date}`,
 	addedAt: 'Agregado',
+	news: 'Novedades',
+	newsSummary: (count: number, from: string, to: string) =>
+		`${count} ${count === 1 ? 'agregado' : 'agregados'} entre el ${from} y el ${to}`,
+	newsSummaryOn: (count: number, date: string) => `${count} ${count === 1 ? 'agregado' : 'agregados'} el ${date}`,
+	newsMore: (names: string[], rest: number) =>
+		rest > 0
+			? `${names.join(', ')} y ${rest} más`
+			: names.length > 1
+				? `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}`
+				: names.join(''),
+	newsShow: 'Mostrar',
+	newsHide: 'Minimizar',
+	newsSeeMonth: (count: number) => `Ver los ${count} de los últimos 30 días`,
 	dateLocale: 'es',
 };
 
@@ -346,6 +359,18 @@ const en: Dictionary = {
 	isNew: 'New',
 	addedOn: (date: string) => `Added ${date}`,
 	addedAt: 'Added',
+	news: "What's new",
+	newsSummary: (count, from, to) => `${count} added between ${from} and ${to}`,
+	newsSummaryOn: (count, date) => `${count} added on ${date}`,
+	newsMore: (names, rest) =>
+		rest > 0
+			? `${names.join(', ')} and ${rest} more`
+			: names.length > 1
+				? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+				: names.join(''),
+	newsShow: 'Show',
+	newsHide: 'Minimize',
+	newsSeeMonth: (count) => `See the ${count} from the last 30 days`,
 	dateLocale: 'en',
 };
 

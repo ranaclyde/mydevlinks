@@ -1,6 +1,7 @@
 ---
 import Filters from '../components/Filters.astro';
 import LinkCard from '../components/LinkCard.astro';
+import News from '../components/News.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { labelOf, localizePath, toLocale, useTranslations } from '../i18n/ui';
 import Layout from '../layouts/Layout.astro';
@@ -92,6 +93,8 @@ const structuredData = [
 		<Filters categories={categories} techs={techs} tags={tags} prices={prices} added={added} total={links.length} />
 
 		<main class="flex min-w-0 flex-col gap-3.5 px-4 pt-3.5 pb-7 md:px-5 md:pt-4 md:pb-8">
+			<News links={links} pricingById={pricingById} monthCount={added.month} />
+
 			<div class="flex min-h-10 flex-wrap items-center gap-x-4 gap-y-2.5">
 				<h2
 					class="text-muted flex w-fit items-baseline gap-2 text-sm font-normal"

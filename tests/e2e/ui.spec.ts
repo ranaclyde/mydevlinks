@@ -2,7 +2,8 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, parse } from 'node:path';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { matches } from '../../src/lib/filter';
-import { ageInDays, sortByRecent } from '../../src/lib/news';
+import type { Link } from '../../src/lib/links';
+import { ageInDays, latestBatch, sortByRecent } from '../../src/lib/news';
 
 interface RawLink {
 	id: string;
@@ -606,5 +607,104 @@ test.describe('novedades', () => {
 		await page.goto('/');
 		await expect(count(page)).toHaveText(TOTAL);
 		await expect(page.locator('[data-new-stamp]:visible')).toHaveCount(0);
+	});
+});
+
+test.describe('franja de novedades', () => {
+	const NEWS_KEY = 'toolshelf:news';
+	const news = (page: Page) => page.locator('[data-news]');
+	const batch = latestBatch(publicLinks as unknown as Link[]);
+	const batchLinks = batch.flatMap((group) => group.links);
+
+	test('en escritorio, sin nada guardado, arranca abierta con los enlaces recientes por fecha', async ({
+		page,
+		isMobile,
+	}) => {
+		test.skip(isMobile, 'solo escritorio');
+		expect(batch).toHaveLength(2);
+		expect(batchLinks).toHaveLength(6);
+
+		await expect(news(page)).toHaveAttribute('open', '');
+		await expect(news(page)).toHaveAttribute('data-latest', '2026-12-14');
+		await expect(news(page).getByRole('heading', { name: 'Novedades' })).toBeVisible();
+		await expect(news(page).locator('summary')).toContainText('Minimizar');
+		const groups = news(page).locator('[data-news-group]');
+		await expect(groups).toHaveCount(2);
+		await expect(groups.nth(0)).toContainText('Lunes · 14 dic 2026');
+		await expect(groups.nth(1)).toContainText('Viernes · 11 dic 2026');
+		const items = news(page).locator('[data-news-item]');
+		await expect(items).toHaveCount(6);
+		await expect(items).toHaveText(batchLinks.map((link) => new RegExp(link.name)));
+		await expect(items.first()).toHaveAttribute('href', `/tool/${batchLinks[0].id}`);
+		await expect(news(page).getByRole('link', { name: /^Ver los \d+ de los últimos 30 días/ })).toHaveAttribute(
+			'href',
+			'/?added=month#resultados',
+		);
+
+		await page.goto('/en');
+		await expect(news(page).getByRole('heading', { name: "What's new" })).toBeVisible();
+		await expect(news(page).locator('[data-news-group]').first()).toContainText('Monday · Dec 14, 2026');
+	});
+
+	test('minimizada sigue cerrada al recargar y resume los nombres', async ({ page }) => {
+		const summary = news(page).locator('summary');
+		// En móvil arranca cerrada: se abre primero para minimizarla como en escritorio.
+		if ((await news(page).getAttribute('open')) === null) await summary.click();
+		await expect(news(page)).toHaveAttribute('open', '');
+		await summary.click();
+		await expect(news(page)).not.toHaveAttribute('open');
+		await expect
+			.poll(() => page.evaluate((key) => localStorage.getItem(key), NEWS_KEY))
+			.toBe(JSON.stringify({ collapsed: true, latest: '2026-12-14' }));
+
+		await page.reload();
+		await expect(count(page)).toHaveText(TOTAL);
+		await expect(news(page)).not.toHaveAttribute('open');
+		await expect(summary).toContainText('Mostrar');
+		await expect(summary).toContainText(`${batchLinks.slice(0, 3).map((link) => link.name).join(', ')} y 3 más`);
+	});
+
+	test('si llegaron enlaces más nuevos que los guardados, arranca abierta y olvida la elección', async ({
+		page,
+	}) => {
+		await page.addInitScript((key) => {
+			if (!sessionStorage.getItem('sembrado')) {
+				localStorage.setItem(key, JSON.stringify({ collapsed: true, latest: '2026-12-01' }));
+				sessionStorage.setItem('sembrado', '1');
+			}
+		}, NEWS_KEY);
+		await page.goto('/');
+		await expect(news(page)).toHaveAttribute('open', '');
+		expect(await page.evaluate((key) => localStorage.getItem(key), NEWS_KEY)).toBeNull();
+	});
+
+	test('a 390 px, sin nada guardado, arranca cerrada', async ({ page, isMobile }) => {
+		test.skip(!isMobile, 'solo móvil');
+		await expect(news(page)).not.toHaveAttribute('open');
+		await expect(news(page).locator('summary')).toContainText('Mostrar');
+		await expect(news(page).locator('summary')).toContainText('y 3 más');
+		expect(await page.evaluate((key) => localStorage.getItem(key), NEWS_KEY)).toBeNull();
+	});
+
+	test('con localStorage bloqueado se ve abierta y sin errores en la consola', async ({ page }) => {
+		const errors: string[] = [];
+		page.on('pageerror', (error) => errors.push(error.message));
+		page.on('console', (message) => {
+			if (message.type() === 'error') errors.push(message.text());
+		});
+		await page.addInitScript(() => {
+			Object.defineProperty(window, 'localStorage', {
+				get() {
+					throw new Error('bloqueado');
+				},
+			});
+		});
+		await page.goto('/');
+		await expect(count(page)).toHaveText(TOTAL);
+		await expect(news(page)).toHaveAttribute('open', '');
+		// Plegarla tampoco debe fallar.
+		await news(page).locator('summary').click();
+		await expect(news(page)).not.toHaveAttribute('open');
+		expect(errors).toEqual([]);
 	});
 });
