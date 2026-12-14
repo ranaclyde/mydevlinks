@@ -6,6 +6,8 @@ import { labelOf, localizePath, toLocale, useTranslations } from '../i18n/ui';
 import Layout from '../layouts/Layout.astro';
 import { directoryTranslated, loadCatalog } from '../lib/catalog';
 import { PRICING } from '../lib/details';
+import { SORT_MODES } from '../lib/filter';
+import { ADDED_DAYS, ADDED_RANGES, ageInDays, todayLocal, type AddedRange } from '../lib/news';
 import { absoluteUrl, SITE_NAME } from '../lib/seo';
 
 const locale = toLocale(Astro.currentLocale);
@@ -40,6 +42,15 @@ const prices = PRICING.map((value) => ({
 	label: t.pricing[value],
 	count: pricedLinks.filter((pricing) => pricing === value).length,
 })).filter((price) => price.count > 0);
+
+// Con la fecha del build; el cliente los recalcula con la del visitante.
+const buildDate = todayLocal();
+const added = Object.fromEntries(
+	ADDED_RANGES.map((range) => [
+		range,
+		links.filter((link) => ageInDays(link.addedAt, buildDate) < ADDED_DAYS[range]).length,
+	]),
+) as Record<AddedRange, number>;
 
 const description = t.homeDescription(links.length);
 const structuredData = [
@@ -78,7 +89,7 @@ const structuredData = [
 	<SiteHeader total={links.length} path="/" asHeading animateLogo />
 
 	<div class="grid items-start md:grid-cols-[264px_minmax(0,1fr)]" data-app>
-		<Filters categories={categories} techs={techs} tags={tags} prices={prices} total={links.length} />
+		<Filters categories={categories} techs={techs} tags={tags} prices={prices} added={added} total={links.length} />
 
 		<main class="flex min-w-0 flex-col gap-3.5 px-4 pt-3.5 pb-7 md:px-5 md:pt-4 md:pb-8">
 			<div class="flex min-h-10 flex-wrap items-center gap-x-4 gap-y-2.5">
@@ -94,6 +105,16 @@ const structuredData = [
 					<span data-count-label>{t.links(links.length)}</span>
 				</h2>
 				<div class="flex min-w-0 flex-wrap items-center gap-1.5" data-actives></div>
+				<div class="ml-auto flex items-center gap-2 text-sm" data-needs-js>
+					<label class="text-muted" for="ordenar">{t.sortBy}</label>
+					<select
+						class="border-line-strong bg-bg text-ink focus-visible:outline-accent min-h-10 cursor-pointer border px-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1"
+						id="ordenar"
+						data-sort
+					>
+						{SORT_MODES.map((mode) => <option value={mode}>{t.sort[mode]}</option>)}
+					</select>
+				</div>
 			</div>
 			<p class="sr-only" role="status" data-live></p>
 

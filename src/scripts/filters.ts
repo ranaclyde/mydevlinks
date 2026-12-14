@@ -1,5 +1,6 @@
 import {
 	activeTechs,
+	addedCounts,
 	categoryCounts,
 	facetCounts,
 	matches,
@@ -11,12 +12,15 @@ import {
 	tagCounts,
 	TOP_TECHS,
 	VISIBLE_TECH,
+	SORT_MODES,
 	type FilterItem,
 	type FilterState,
+	type SortMode,
 } from '../lib/filter';
 import { labelOf, useTranslations } from '../i18n/ui';
 import { PRICING } from '../lib/details';
 import { GALLERY } from '../lib/links';
+import { ADDED_RANGES, ageInDays, sortByRecent, todayLocal, type AddedRange } from '../lib/news';
 import { stateFromSearch, stateToSearch } from '../lib/url-state';
 
 const t = useTranslations(document.documentElement.lang);
@@ -25,6 +29,7 @@ const ANNOUNCE_DELAY = 700;
 
 interface Card extends FilterItem {
 	el: HTMLElement;
+	addedAt?: string;
 	chips: HTMLElement[];
 }
 
@@ -52,13 +57,18 @@ const techNone = $<HTMLElement>('[data-tech-none]');
 const categoryInputs = [...document.querySelectorAll<HTMLInputElement>('input[name="category"]')];
 const tagGroup = document.querySelector<HTMLElement>('[data-tags]');
 const tagInputs = [...document.querySelectorAll<HTMLInputElement>('input[name="type"]')];
+const addedInputs = [...document.querySelectorAll<HTMLInputElement>('input[name="added"]')];
+const sortSelect = $<HTMLSelectElement>('[data-sort]');
 const priceInputs = [...document.querySelectorAll<HTMLInputElement>('input[name="price"]')];
 const techOptions = [...document.querySelectorAll<HTMLElement>('[data-tech-option]')];
 const techInputs = techOptions.map((option) => option.querySelector('input') as HTMLInputElement);
 const allTechs = techInputs.map((input) => input.value);
 
+const today = todayLocal();
 const cards: Card[] = [...document.querySelectorAll<HTMLElement>('[data-card]')].map((el) => ({
 	el,
+	addedAt: el.dataset.added,
+	ageDays: el.dataset.added ? ageInDays(el.dataset.added, today) : undefined,
 	name: el.dataset.name ?? '',
 	description: el.dataset.description,
 	url: el.dataset.url,
@@ -77,6 +87,8 @@ const state: FilterState = stateFromSearch(location.search, {
 	pricing: priceInputs.map((input) => input.value),
 });
 state.pricing ??= [];
+state.added ??= null;
+state.sort ??= 'relevance';
 let techListOpen = state.tech.some((tech) => allTechs.indexOf(tech) >= TOP_TECHS);
 let chipsKey = '';
 let announceTimer: ReturnType<typeof setTimeout> | undefined;
@@ -109,6 +121,10 @@ function arrangeChips(card: Card, active: Set<string>) {
 	}
 }
 
+
+function addedLabel(range: AddedRange): string {
+	return range === 'week' ? t.addedWeek : t.addedMonth;
+}
 
 /** Precios marcados en el orden del panel, no en el que se marcaron. */
 function selectedPrices(): string[] {
@@ -182,6 +198,14 @@ function renderActives(words: string[], techs: string[], visible: number) {
 			}),
 		);
 	}
+	if (state.added) {
+		const label = addedLabel(state.added);
+		items.push(
+			pill(label, t.removeAdded(label), () => {
+				state.added = null;
+			}),
+		);
+	}
 	for (const price of selectedPrices()) {
 		const label = labelOf(t, price);
 		items.push(
@@ -239,6 +263,7 @@ function renderEmpty(words: string[], techs: string[]) {
 	const prices = selectedPrices().map((price) => labelOf(t, price).toLowerCase());
 	if (prices.length > 0) parts.push(listOr(prices));
 	if (techs.length > 0) parts.push(t.emptyTechs(listJoin(techs)));
+	if (state.added) parts.push(t.emptyAdded[state.added]);
 	emptyText.textContent = `${parts.join(' ')}.`;
 }
 
@@ -247,6 +272,64 @@ function announce(count: number) {
 	announceTimer = setTimeout(() => {
 		live.textContent = `${count} ${t.links(count)}`;
 	}, ANNOUNCE_DELAY);
+}
+
+const monthFormat = new Intl.DateTimeFormat(t.dateLocale, {
+	month: 'long',
+	year: 'numeric',
+	timeZone: 'UTC',
+});
+
+function monthHeading(addedAt: string): HTMLLIElement {
+	const text = monthFormat.format(new Date(`${addedAt}T00:00:00Z`));
+	const item = document.createElement('li');
+	item.className = 'col-span-full pt-2 first:pt-0';
+	item.dataset.month = addedAt.slice(0, 7);
+	const title = document.createElement('h3');
+	title.className = 'text-muted font-mono text-[11px] font-semibold tracking-[.08em] uppercase';
+	title.textContent = text.charAt(0).toLocaleUpperCase(t.dateLocale) + text.slice(1);
+	item.append(title);
+	return item;
+}
+
+/**
+ * Reordena las fichas en el DOM con `append`: relevancia es el orden del HTML, guardado en `cards`.
+ * En "Más recientes" pone un título antes del primer enlace de cada mes.
+ */
+function applySort() {
+	for (const heading of grid.querySelectorAll('[data-month]')) heading.remove();
+	if (state.sort === 'name') {
+		const sorted = [...cards].sort((a, b) => a.name.localeCompare(b.name, t.dateLocale));
+		grid.append(...sorted.map((card) => card.el));
+	} else if (state.sort === 'recent') {
+		let month = '';
+		for (const card of sortByRecent(cards)) {
+			const current = card.addedAt?.slice(0, 7) ?? '';
+			if (card.addedAt && current !== month) {
+				month = current;
+				grid.append(monthHeading(card.addedAt));
+			}
+			grid.append(card.el);
+		}
+	} else {
+		grid.append(...cards.map((card) => card.el));
+	}
+}
+
+/** Un título de mes se oculta si ninguna ficha de su mes quedó visible. */
+function renderMonths() {
+	let heading: HTMLElement | null = null;
+	let shown = false;
+	for (const el of grid.children as HTMLCollectionOf<HTMLElement>) {
+		if ('month' in el.dataset) {
+			if (heading) heading.hidden = !shown;
+			heading = el;
+			shown = false;
+		} else if (!el.hidden) {
+			shown = true;
+		}
+	}
+	if (heading) heading.hidden = !shown;
 }
 
 function render() {
@@ -260,6 +343,8 @@ function render() {
 		card.el.hidden = !show;
 		if (show) visible++;
 	}
+
+	renderMonths();
 
 	const key = techs.join('|');
 	if (key !== chipsKey) {
@@ -289,6 +374,13 @@ function render() {
 		setCount(input, pricing[input.value] ?? 0);
 	}
 
+	const added = addedCounts(cards, state, allTechs);
+	const anyAge = cards.filter((card) => matches(card, { ...state, added: null }, allTechs)).length;
+	for (const input of addedInputs) {
+		input.checked = input.value === (state.added ?? '');
+		setCount(input, input.value ? (added[input.value as AddedRange] ?? 0) : anyAge);
+	}
+
 	const category = categoryCounts(cards, state, allTechs);
 	const total = Object.values(category).reduce((sum, count) => sum + count, 0);
 	for (const input of categoryInputs) {
@@ -308,7 +400,11 @@ function render() {
 	}
 
 	const filters =
-		state.tech.length + (state.pricing?.length ?? 0) + (state.category ? 1 : 0) + (state.tag ? 1 : 0);
+		state.tech.length +
+		(state.pricing?.length ?? 0) +
+		(state.category ? 1 : 0) +
+		(state.tag ? 1 : 0) +
+		(state.added ? 1 : 0);
 	badge.textContent = String(filters);
 	badge.hidden = filters === 0;
 
@@ -330,6 +426,7 @@ function clearAll() {
 	state.tag = null;
 	state.tech = [];
 	state.pricing = [];
+	state.added = null;
 	search.value = '';
 	render();
 	heading.focus();
@@ -353,6 +450,20 @@ for (const input of categoryInputs) {
 		render();
 	});
 }
+
+for (const input of addedInputs) {
+	input.addEventListener('change', () => {
+		state.added = ADDED_RANGES.find((range) => range === input.value) ?? null;
+		render();
+	});
+}
+
+// Cambiar el orden no toca los filtros ni mueve el foco.
+sortSelect.addEventListener('change', () => {
+	state.sort = SORT_MODES.find((mode): mode is SortMode => mode === sortSelect.value) ?? 'relevance';
+	applySort();
+	render();
+});
 
 for (const input of tagInputs) {
 	input.addEventListener('change', () => {
@@ -456,6 +567,8 @@ function savedScroll(): number | null {
 
 // El estado sale de la URL; el navegador puede restaurar el formulario al volver atrás.
 search.value = state.query;
+sortSelect.value = state.sort;
+applySort();
 render();
 clearTimeout(announceTimer);
 // Al volver o recargar sin valor guardado (sin sessionStorage, o una entrada creada antes

@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { link, pricing } = Astro.props;
-const { id, name, url, description, category, tech, tags = [], logo, status, verified, featured } = link;
+const { id, name, url, description, category, tech, tags = [], logo, status, verified, featured, addedAt } = link;
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 
@@ -35,6 +35,7 @@ const text = verified ? description : down ? t.noDescriptionDown : t.noDescripti
 	data-tags={JSON.stringify(tags)}
 	data-labels={JSON.stringify([t.categories[category], ...tags.map((tag) => t.tags[tag])])}
 	data-pricing={pricing}
+	data-added={addedAt}
 >
 	<div
 		class:list={[

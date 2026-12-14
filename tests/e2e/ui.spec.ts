@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, parse } from 'node:path';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { matches } from '../../src/lib/filter';
+import { ageInDays, sortByRecent } from '../../src/lib/news';
 
 interface RawLink {
 	id: string;
@@ -16,6 +17,7 @@ interface RawLink {
 	verified: boolean;
 	private: boolean;
 	featured?: boolean;
+	addedAt: string;
 }
 
 const links: RawLink[] = JSON.parse(readFileSync('src/data/links.json', 'utf8'));
@@ -307,6 +309,9 @@ test('con teclado se llega al detalle y después a la flecha', async ({ page, is
 
 	const card = visibleCards(page).first();
 	await page.locator('#resultados').focus();
+	// El selector de orden va entre el conteo y las fichas.
+	await page.keyboard.press('Tab');
+	await expect(page.locator('[data-sort]')).toBeFocused();
 	await page.keyboard.press('Tab');
 	await expect(card.locator('[data-detail]')).toBeFocused();
 	await page.keyboard.press('Tab');
@@ -535,4 +540,54 @@ test('el filtro de precio suma opciones, va a la URL y la tarjeta muestra su pre
 	await page.getByRole('button', { name: 'Quitar precio Gratis' }).click();
 	await page.getByRole('button', { name: 'Quitar precio Freemium' }).click();
 	await expect(count(page)).toHaveText(TOTAL);
+});
+
+test.describe('novedades', () => {
+	/** Fecha fija para que "Últimos 7 días" no dependa del día en que corren las pruebas. */
+	const TODAY = '2026-12-14';
+	const fixClock = async (page: Page) => {
+		await page.clock.setFixedTime(new Date(`${TODAY}T12:00:00`));
+	};
+
+	test('?sort=recent pone primero el enlace más reciente, bajo el título de su mes', async ({ page }) => {
+		const relevant = await visibleCards(page).first().getAttribute('data-name');
+		await fixClock(page);
+		await page.goto('/?sort=recent');
+		await expect(count(page)).toHaveText(TOTAL);
+		const newest = sortByRecent(publicLinks)[0];
+
+		const first = page.locator('[data-grid] > li:visible').first();
+		await expect(first).toHaveAttribute('data-month', newest.addedAt.slice(0, 7));
+		await expect(first.locator('h3')).toHaveText('Diciembre de 2026');
+		await expect(visibleCards(page).first()).toHaveAttribute('data-name', newest.name);
+		await expect(page.locator('[data-sort]')).toHaveValue('recent');
+
+		// Volver a relevancia quita los títulos y repone el orden original.
+		await page.locator('[data-sort]').selectOption('relevance');
+		await expect(page.locator('[data-month]')).toHaveCount(0);
+		await expect(visibleCards(page).first()).toHaveAttribute('data-name', relevant ?? '');
+		await expect.poll(() => new URL(page.url()).search).toBe('');
+	});
+
+	test('"Últimos 7 días" deja solo los agregados esa semana y va a la URL', async ({ page, isMobile }) => {
+		await fixClock(page);
+		await page.goto('/');
+		await expect(count(page)).toHaveText(TOTAL);
+		const recent = publicLinks.filter((link) => ageInDays(link.addedAt, TODAY) < 7);
+		expect(recent.length).toBeGreaterThan(0);
+
+		await openFilters(page, isMobile);
+		await pick(page.getByRole('radio', { name: /^Últimos 7 días/ }));
+		await expect(count(page)).toHaveText(String(recent.length));
+		await expect(page).toHaveURL(/[?&]added=week/);
+		const shown = await visibleCards(page).evaluateAll((els) =>
+			els.map((el) => (el as HTMLElement).dataset.added ?? ''),
+		);
+		expect(shown).toHaveLength(recent.length);
+		for (const date of shown) expect(ageInDays(date, TODAY)).toBeLessThan(7);
+
+		await page.getByRole('button', { name: 'Quitar agregados: Últimos 7 días' }).click();
+		await expect(count(page)).toHaveText(TOTAL);
+		await expect.poll(() => new URL(page.url()).search).toBe('');
+	});
 });

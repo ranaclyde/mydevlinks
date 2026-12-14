@@ -2,6 +2,7 @@
 import { labelOf, useTranslations } from '../i18n/ui';
 import { TOP_TECHS } from '../lib/filter';
 import { GALLERY } from '../lib/links';
+import type { AddedRange } from '../lib/news';
 import CheckBox from './CheckBox.astro';
 
 interface Option {
@@ -14,11 +15,17 @@ interface Props {
 	techs: Option[];
 	tags: Option[];
 	prices: (Option & { label: string })[];
+	/** Enlaces por rango de alta, contados con la fecha del build; el cliente los corrige. */
+	added: Record<AddedRange, number>;
 	total: number;
 }
 
-const { categories, techs, tags, prices, total } = Astro.props;
+const { categories, techs, tags, prices, added, total } = Astro.props;
 const t = useTranslations(Astro.currentLocale);
+const addedOptions = [
+	{ value: 'week', label: t.addedWeek, count: added.week },
+	{ value: 'month', label: t.addedMonth, count: added.month },
+] satisfies { value: AddedRange; label: string; count: number }[];
 const galleries = categories.find((category) => category.value === GALLERY)?.count ?? 0;
 
 /** El color de cada precio, el mismo de la etiqueta en la tarjeta. */
@@ -109,6 +116,28 @@ const count =
 		class="flex flex-col gap-4 max-md:pb-16 max-md:group-data-collapsed/side:hidden md:gap-[18px]"
 		id="filtros"
 	>
+		<fieldset class="min-w-0">
+			<legend class:list={[label, 'mb-1.5 px-1']}>{t.added}</legend>
+			<div class="flex flex-col">
+				<label class={allOption}>
+					<input class="sr-only" type="radio" name="added" value="" checked />
+					<span class="min-w-0 flex-1">{t.addedAll}</span>
+					<span class={count} data-count>{total}</span>
+				</label>
+				{
+					addedOptions.map((range) => (
+						<label class={categoryOption}>
+							<input class="sr-only" type="radio" name="added" value={range.value} />
+							<span class="min-w-0 flex-1">{range.label}</span>
+							<span class={count} data-count>
+								{range.count}
+							</span>
+						</label>
+					))
+				}
+			</div>
+		</fieldset>
+
 		<details class="group/details" open>
 			<summary
 				class:list={[
