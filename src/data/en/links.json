@@ -1042,5 +1042,17 @@
 	{
 		"id": "ui8-net",
 		"description": "Marketplace of UI kits, coded templates, icons, fonts and mockups, with a section of free assets."
+	},
+	{
+		"id": "scrollshaders-com",
+		"description": "Animated WebGL shader backgrounds and components, ready as React, HTML or MP4 video."
+	},
+	{
+		"id": "beui-dev",
+		"description": "Animated components for React and React Native that you copy into your project with the shadcn CLI."
+	},
+	{
+		"id": "backgrounds-supply",
+		"description": "Library of gradient and abstract backgrounds as PNG images, plus animated backgrounds as MP4."
 	}
 ]

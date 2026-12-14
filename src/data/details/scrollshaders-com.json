@@ -1,0 +1,23 @@
+{
+	"whatIs": [
+		"Scroll Shaders es una colección de fondos animados con WebGL que se repiten en bucle sin cortes: mallas de degradado, grano, dither, metal líquido, vidrio y otros estilos. Cada shader se entrega como un componente de React en un solo archivo .tsx, como un fragmento de HTML con JavaScript o como vídeo MP4, y también hay componentes de interfaz construidos con shaders.",
+		"El código no instala three.js ni paquetes de npm: el componente de React solo necesita React y la versión HTML no necesita nada. Se pausa fuera de pantalla y muestra un fotograma fijo si el sistema pide reducir el movimiento."
+	],
+	"uses": [
+		"Poner un fondo animado en el hero de una landing pegando un componente de React, sin sumar dependencias.",
+		"Usar el MP4 como fondo en Webflow o Framer, o en una presentación, donde no se puede meter código.",
+		"Probar estilos y colores en las demos en vivo antes de decidir el fondo de un proyecto."
+	],
+	"caveats": [
+		"Las demos y vistas previas son gratis, pero el código, los MP4 y las imágenes en alta resolución piden un plan pago.",
+		"La licencia es por persona: cada integrante del equipo que descarga necesita su propio plan, y no se pueden redistribuir los shaders ni meterlos en una plantilla o kit que se venda.",
+		"No hay reembolsos salvo por errores del propio servicio, como un cobro duplicado."
+	],
+	"pricing": "paid",
+	"pricingNote": "Se puede explorar gratis; Pro cuesta 29 USD al mes, 129 USD al año o un pago único de por vida.",
+	"pricingUrl": "https://scrollshaders.com/pricing",
+	"idealFor": "Landings y portfolios que quieren un fondo animado liviano.",
+	"reviewedAt": "2026-12-14",
+	"reviewedByAuthor": false,
+	"screenshotAt": "2026-12-14"
+}

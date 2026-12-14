@@ -3798,5 +3798,51 @@
 		"status": "active",
 		"verified": true,
 		"private": false
+	},
+	{
+		"id": "scrollshaders-com",
+		"name": "Scroll Shaders",
+		"url": "https://scrollshaders.com/",
+		"description": "Fondos y componentes animados con shaders WebGL, listos en React, HTML o como vídeo MP4.",
+		"category": "animation",
+		"tech": [
+			"React",
+			"HTML"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/scrollshaders-com.svg"
+	},
+	{
+		"id": "beui-dev",
+		"name": "beUI",
+		"url": "https://beui.dev/",
+		"description": "Componentes animados para React y React Native que se copian al proyecto con el CLI de shadcn.",
+		"category": "components",
+		"tech": [
+			"React",
+			"Next.js",
+			"React Native",
+			"Tailwind",
+			"TypeScript",
+			"shadcn/ui"
+		],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/beui-dev.png"
+	},
+	{
+		"id": "backgrounds-supply",
+		"name": "Backgrounds Supply",
+		"url": "https://backgrounds.supply/",
+		"description": "Biblioteca de fondos con degradados e imágenes abstractas en PNG, y fondos animados en MP4.",
+		"category": "icons",
+		"tech": [],
+		"status": "active",
+		"verified": true,
+		"private": false,
+		"logo": "/logos/backgrounds-supply.png"
 	}
 ]

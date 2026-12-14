@@ -1,0 +1,18 @@
+{
+	"whatIs": [
+		"Scroll Shaders is a collection of seamlessly looping WebGL backgrounds: gradient meshes, grain, dither, liquid metal, glass and other styles. Each shader ships as a single-file React component (.tsx), as an HTML snippet with JavaScript or as an MP4 video, and there are also UI components built with shaders.",
+		"The code installs neither three.js nor any npm package: the React component only needs React and the HTML version needs nothing. It pauses off-screen and shows a still frame when the system asks for reduced motion."
+	],
+	"uses": [
+		"Add an animated background to a landing page hero by pasting a React component, with no extra dependencies.",
+		"Use the MP4 as a background in Webflow or Framer, or in a presentation, where you cannot add code.",
+		"Try styles and colors in the live demos before choosing a background for a project."
+	],
+	"caveats": [
+		"Demos and previews are free, but the code, the MP4s and the high-resolution images require a paid plan.",
+		"The license is per person: every team member who downloads needs their own plan, and you cannot redistribute the shaders or bundle them in a template or kit you sell.",
+		"There are no refunds except for errors on the service side, such as a double charge."
+	],
+	"pricingNote": "Free to browse; Pro costs 29 USD a month, 129 USD a year or a one-time lifetime payment.",
+	"idealFor": "Landing pages and portfolios that want a lightweight animated background."
+}
