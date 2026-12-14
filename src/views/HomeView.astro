@@ -44,7 +44,7 @@ const prices = PRICING.map((value) => ({
 	count: pricedLinks.filter((pricing) => pricing === value).length,
 })).filter((price) => price.count > 0);
 
-// Con la fecha del build; el cliente los recalcula con la del visitante.
+// Con la fecha del build; el cliente los recalcula con la del visitante (también el conteo de la franja).
 const buildDate = todayLocal();
 const added = Object.fromEntries(
 	ADDED_RANGES.map((range) => [

@@ -4,12 +4,13 @@ import { formatDate, type Detail } from '../lib/details';
 import type { Link } from '../lib/links';
 import { latestBatch } from '../lib/news';
 import { linkPath } from '../lib/seo';
+import { stateToSearch } from '../lib/url-state';
 
 interface Props {
 	links: Link[];
 	/** Precio de cada enlace con ficha, por id. */
 	pricingById: Map<string, Detail['pricing']>;
-	/** Enlaces agregados en los últimos 30 días, con la fecha del build. */
+	/** Enlaces agregados en los últimos 30 días, con la fecha del build; el cliente lo recalcula. */
 	monthCount: number;
 }
 
@@ -37,6 +38,8 @@ const names = t.newsMore(
 	batch.slice(0, SHOWN_NAMES).map((link) => link.name),
 	Math.max(0, batch.length - SHOWN_NAMES),
 );
+// Los del último mes, los más nuevos primero.
+const monthHref = `${localizePath('/', locale)}${stateToSearch({ query: '', category: null, tech: [], added: 'month', sort: 'recent' })}#resultados`;
 const initialOf = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
 ---
 
@@ -48,10 +51,10 @@ const initialOf = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
 					<h2 class="text-ink text-lg leading-tight font-semibold" id="novedades">
 						{t.news}
 					</h2>
-					<p class="text-muted min-w-0 flex-[1_1_16em] text-sm">
+					<span class="text-muted block min-w-0 flex-[1_1_16em] text-sm">
 						{summary}
 						<span class="news-names">: {names}</span>
-					</p>
+					</span>
 					<span class="news-toggle text-accent ml-auto font-mono text-xs font-medium whitespace-nowrap">
 						<span class="news-show">
 							{t.newsShow} <span aria-hidden="true">▾</span>
@@ -114,11 +117,15 @@ const initialOf = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
 							</ul>
 						</div>
 					))}
+					{/* Sin JavaScript no hay filtros: el enlace no llevaría a la lista prometida. */}
 					<a
 						class="text-accent w-fit text-sm font-medium underline-offset-3 hover:underline"
-						href={`${localizePath('/', locale)}?added=month#resultados`}
+						href={monthHref}
+						hidden={monthCount === 0}
+						data-news-month
+						data-needs-js
 					>
-						{t.newsSeeMonth(monthCount)} <span aria-hidden="true">→</span>
+						<span data-news-month-label>{t.newsSeeMonth(monthCount)}</span> <span aria-hidden="true">→</span>
 					</a>
 				</div>
 			</details>
@@ -129,17 +136,27 @@ const initialOf = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
 					if (!news) return;
 					var KEY = 'toolshelf:news';
 					var latest = news.getAttribute('data-latest') || '';
+					// Fuera del try: sin localStorage vale igual el estado por defecto según el ancho.
+					var narrow = matchMedia('(max-width: 47.99rem)').matches;
+					var saved = null;
 					try {
 						var raw = localStorage.getItem(KEY);
-						var saved = raw ? JSON.parse(raw) : null;
-						if (saved && saved.collapsed === true) {
-							if (String(saved.latest) >= latest) news.open = false;
-							else localStorage.removeItem(KEY);
-						} else if (!saved || saved.collapsed !== false) {
-							if (matchMedia('(max-width: 47.99rem)').matches) news.open = false;
-						}
+						saved = raw ? JSON.parse(raw) : null;
 					} catch (error) {
-						// Sin localStorage se queda abierta, como sale del HTML.
+						// Sin localStorage (o con un valor roto) se usa el estado por defecto.
+						saved = null;
+					}
+					if (saved && saved.collapsed === true) {
+						if (String(saved.latest) >= latest) news.open = false;
+						else {
+							try {
+								localStorage.removeItem(KEY);
+							} catch (error) {
+								// Nada que olvidar si no se puede escribir.
+							}
+						}
+					} else if (!saved || saved.collapsed !== false) {
+						if (narrow) news.open = false;
 					}
 					// Solo se guardan los cambios del usuario, no el estado inicial.
 					var state = news.open;

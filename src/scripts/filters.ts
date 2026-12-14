@@ -20,7 +20,7 @@ import {
 import { labelOf, useTranslations } from '../i18n/ui';
 import { PRICING } from '../lib/details';
 import { GALLERY } from '../lib/links';
-import { ADDED_RANGES, ageInDays, sortByRecent, todayLocal, type AddedRange } from '../lib/news';
+import { ADDED_DAYS, ADDED_RANGES, ageInDays, sortByRecent, todayLocal, type AddedRange } from '../lib/news';
 import { stateFromSearch, stateToSearch } from '../lib/url-state';
 
 const t = useTranslations(document.documentElement.lang);
@@ -79,6 +79,15 @@ const cards: Card[] = [...document.querySelectorAll<HTMLElement>('[data-card]')]
 	pricing: el.dataset.pricing,
 	chips: [...el.querySelectorAll<HTMLElement>('[data-chip]')],
 }));
+
+// "Ver los N de los últimos 30 días" de la franja: el build lo cuenta con su fecha; aquí con la del visitante.
+const monthLink = document.querySelector<HTMLElement>('[data-news-month]');
+if (monthLink) {
+	const monthCount = cards.filter((card) => card.ageDays !== undefined && card.ageDays < ADDED_DAYS.month).length;
+	(monthLink.querySelector('[data-news-month-label]') as HTMLElement).textContent = t.newsSeeMonth(monthCount);
+	// Sin enlaces del último mes no se promete una lista vacía.
+	monthLink.hidden = monthCount === 0;
+}
 
 const state: FilterState = stateFromSearch(location.search, {
 	categories: categoryInputs.map((input) => input.value).filter(Boolean),

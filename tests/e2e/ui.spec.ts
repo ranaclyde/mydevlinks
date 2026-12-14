@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, parse } from 'node:path';
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { useTranslations } from '../../src/i18n/ui';
+import { formatDate } from '../../src/lib/details';
 import { matches } from '../../src/lib/filter';
 import type { Link } from '../../src/lib/links';
 import { ageInDays, latestBatch, sortByRecent } from '../../src/lib/news';
@@ -559,7 +561,11 @@ test.describe('novedades', () => {
 
 		const first = page.locator('[data-grid] > li:visible').first();
 		await expect(first).toHaveAttribute('data-month', newest.addedAt.slice(0, 7));
-		await expect(first.locator('h3')).toHaveText('Diciembre de 2026');
+		// El título del mes sale de la fecha del enlace más reciente, como lo arma el navegador.
+		const month = new Intl.DateTimeFormat('es', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+			new Date(`${newest.addedAt}T00:00:00Z`),
+		);
+		await expect(first.locator('h3')).toHaveText(month.charAt(0).toLocaleUpperCase('es') + month.slice(1));
 		await expect(visibleCards(page).first()).toHaveAttribute('data-name', newest.name);
 		await expect(page.locator('[data-sort]')).toHaveValue('recent');
 
@@ -613,39 +619,92 @@ test.describe('novedades', () => {
 test.describe('franja de novedades', () => {
 	const NEWS_KEY = 'toolshelf:news';
 	const news = (page: Page) => page.locator('[data-news]');
+	const monthLink = (page: Page) => news(page).locator('[data-news-month]');
+	// Todo lo esperado sale de los datos, para que agregar enlaces no rompa estas pruebas.
 	const batch = latestBatch(publicLinks as unknown as Link[]);
 	const batchLinks = batch.flatMap((group) => group.links);
+	const latest = batch[0]?.date ?? '';
+	const oldest = batch[batch.length - 1]?.date ?? '';
+	const SHOWN_NAMES = 3;
+
+	/** "6 agregados entre el 11 y el 14 dic", como el resumen de la franja. */
+	function summaryOf(locale: 'es' | 'en') {
+		const t = useTranslations(locale);
+		return latest === oldest
+			? t.newsSummaryOn(batchLinks.length, latest)
+			: t.newsSummary(batchLinks.length, oldest, latest);
+	}
+
+	/** "Lunes · 14 dic 2026", como el título de cada grupo. */
+	function groupLabel(date: string, locale: 'es' | 'en') {
+		const day = new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' }).format(new Date(date));
+		return `${day.charAt(0).toUpperCase()}${day.slice(1)} · ${formatDate(date, locale)}`;
+	}
+
+	const names = useTranslations('es').newsMore(
+		batchLinks.slice(0, SHOWN_NAMES).map((link) => link.name),
+		Math.max(0, batchLinks.length - SHOWN_NAMES),
+	);
+
+	/** `date` más `days` días, en `YYYY-MM-DD`. */
+	function addDays(date: string, days: number) {
+		const next = new Date(`${date}T00:00:00Z`);
+		next.setUTCDate(next.getUTCDate() + days);
+		return next.toISOString().slice(0, 10);
+	}
 
 	test('en escritorio, sin nada guardado, arranca abierta con los enlaces recientes por fecha', async ({
 		page,
 		isMobile,
 	}) => {
 		test.skip(isMobile, 'solo escritorio');
-		expect(batch).toHaveLength(2);
-		expect(batchLinks).toHaveLength(6);
+		expect(batchLinks.length).toBeGreaterThan(0);
 
 		await expect(news(page)).toHaveAttribute('open', '');
-		await expect(news(page)).toHaveAttribute('data-latest', '2026-12-14');
+		await expect(news(page)).toHaveAttribute('data-latest', latest);
 		await expect(news(page).getByRole('heading', { name: 'Novedades' })).toBeVisible();
 		await expect(news(page).locator('summary')).toContainText('Minimizar');
-		await expect(news(page).locator('summary')).toContainText('6 agregados entre el 11 y el 14 dic');
+		await expect(news(page).locator('summary')).toContainText(summaryOf('es'));
 		const groups = news(page).locator('[data-news-group]');
-		await expect(groups).toHaveCount(2);
-		await expect(groups.nth(0)).toContainText('Lunes · 14 dic 2026');
-		await expect(groups.nth(1)).toContainText('Viernes · 11 dic 2026');
+		await expect(groups).toHaveCount(batch.length);
+		for (const [index, group] of batch.entries()) {
+			await expect(groups.nth(index)).toContainText(groupLabel(group.date, 'es'));
+		}
 		const items = news(page).locator('[data-news-item]');
-		await expect(items).toHaveCount(6);
+		await expect(items).toHaveCount(batchLinks.length);
 		await expect(items).toHaveText(batchLinks.map((link) => new RegExp(link.name)));
 		await expect(items.first()).toHaveAttribute('href', `/tool/${batchLinks[0].id}`);
+		// El enlace lleva a los del último mes, los más nuevos primero.
 		await expect(news(page).getByRole('link', { name: /^Ver los \d+ de los últimos 30 días/ })).toHaveAttribute(
 			'href',
-			'/?added=month#resultados',
+			'/?added=month&sort=recent#resultados',
 		);
 
 		await page.goto('/en');
 		await expect(news(page).getByRole('heading', { name: "What's new" })).toBeVisible();
-		await expect(news(page).locator('[data-news-group]').first()).toContainText('Monday · Dec 14, 2026');
-		await expect(news(page).locator('summary')).toContainText('6 added Dec 11–14');
+		await expect(news(page).locator('[data-news-group]').first()).toContainText(groupLabel(latest, 'en'));
+		await expect(news(page).locator('summary')).toContainText(summaryOf('en'));
+		await expect(monthLink(page)).toHaveAttribute('href', '/en?added=month&sort=recent#resultados');
+	});
+
+	test('el conteo de "Ver los N" se recalcula con la fecha del visitante', async ({ page, isMobile }) => {
+		const summary = news(page).locator('summary');
+		// Con el reloj en la fecha más reciente, cuenta los agregados en los 30 días anteriores.
+		await page.clock.setFixedTime(new Date(`${latest}T12:00:00`));
+		await page.goto('/');
+		await expect(count(page)).toHaveText(TOTAL);
+		if (isMobile) await summary.click();
+		const month = publicLinks.filter((link) => ageInDays(link.addedAt, latest) < 30).length;
+		await expect(monthLink(page)).toBeVisible();
+		await expect(monthLink(page)).toHaveText(`${useTranslations('es').newsSeeMonth(month)} →`);
+
+		// 30 días después del último alta no queda ninguno: el enlace se oculta en vez de prometer 0.
+		await page.clock.setFixedTime(new Date(`${addDays(latest, 30)}T12:00:00`));
+		await page.goto('/');
+		await expect(count(page)).toHaveText(TOTAL);
+		if ((await news(page).getAttribute('open')) === null) await summary.click();
+		await expect(news(page)).toHaveAttribute('open', '');
+		await expect(monthLink(page)).toBeHidden();
 	});
 
 	test('minimizada sigue cerrada al recargar y resume los nombres', async ({ page }) => {
@@ -657,24 +716,27 @@ test.describe('franja de novedades', () => {
 		await expect(news(page)).not.toHaveAttribute('open');
 		await expect
 			.poll(() => page.evaluate((key) => localStorage.getItem(key), NEWS_KEY))
-			.toBe(JSON.stringify({ collapsed: true, latest: '2026-12-14' }));
+			.toBe(JSON.stringify({ collapsed: true, latest }));
 
 		await page.reload();
 		await expect(count(page)).toHaveText(TOTAL);
 		await expect(news(page)).not.toHaveAttribute('open');
 		await expect(summary).toContainText('Mostrar');
-		await expect(summary).toContainText(`${batchLinks.slice(0, 3).map((link) => link.name).join(', ')} y 3 más`);
+		await expect(summary).toContainText(names);
 	});
 
 	test('si llegaron enlaces más nuevos que los guardados, arranca abierta y olvida la elección', async ({
 		page,
 	}) => {
-		await page.addInitScript((key) => {
-			if (!sessionStorage.getItem('sembrado')) {
-				localStorage.setItem(key, JSON.stringify({ collapsed: true, latest: '2026-12-01' }));
-				sessionStorage.setItem('sembrado', '1');
-			}
-		}, NEWS_KEY);
+		await page.addInitScript(
+			({ key, before }) => {
+				if (!sessionStorage.getItem('sembrado')) {
+					localStorage.setItem(key, JSON.stringify({ collapsed: true, latest: before }));
+					sessionStorage.setItem('sembrado', '1');
+				}
+			},
+			{ key: NEWS_KEY, before: addDays(latest, -1) },
+		);
 		await page.goto('/');
 		await expect(news(page)).toHaveAttribute('open', '');
 		expect(await page.evaluate((key) => localStorage.getItem(key), NEWS_KEY)).toBeNull();
@@ -684,11 +746,14 @@ test.describe('franja de novedades', () => {
 		test.skip(!isMobile, 'solo móvil');
 		await expect(news(page)).not.toHaveAttribute('open');
 		await expect(news(page).locator('summary')).toContainText('Mostrar');
-		await expect(news(page).locator('summary')).toContainText('y 3 más');
+		await expect(news(page).locator('summary')).toContainText(names);
 		expect(await page.evaluate((key) => localStorage.getItem(key), NEWS_KEY)).toBeNull();
 	});
 
-	test('con localStorage bloqueado se ve abierta y sin errores en la consola', async ({ page }) => {
+	test('con localStorage bloqueado usa el estado por defecto y no hay errores en la consola', async ({
+		page,
+		isMobile,
+	}) => {
 		const errors: string[] = [];
 		page.on('pageerror', (error) => errors.push(error.message));
 		page.on('console', (message) => {
@@ -703,10 +768,17 @@ test.describe('franja de novedades', () => {
 		});
 		await page.goto('/');
 		await expect(count(page)).toHaveText(TOTAL);
-		await expect(news(page)).toHaveAttribute('open', '');
-		// Plegarla tampoco debe fallar.
-		await news(page).locator('summary').click();
-		await expect(news(page)).not.toHaveAttribute('open');
+		// Igual que sin nada guardado: abierta en escritorio y cerrada a 390 px.
+		if (isMobile) {
+			await expect(news(page)).not.toHaveAttribute('open');
+			await news(page).locator('summary').click();
+			await expect(news(page)).toHaveAttribute('open', '');
+		} else {
+			await expect(news(page)).toHaveAttribute('open', '');
+			// Plegarla tampoco debe fallar.
+			await news(page).locator('summary').click();
+			await expect(news(page)).not.toHaveAttribute('open');
+		}
 		expect(errors).toEqual([]);
 	});
 });
