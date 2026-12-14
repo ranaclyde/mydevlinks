@@ -431,7 +431,7 @@ html:not([data-js]) [data-app] {
 	 */
 	.chip-row > .chip:not(.more, .more-static) {
 		flex: none;
-		width: 72px;
+		width: 68px;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
