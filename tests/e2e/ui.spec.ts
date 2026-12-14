@@ -628,6 +628,7 @@ test.describe('franja de novedades', () => {
 		await expect(news(page)).toHaveAttribute('data-latest', '2026-12-14');
 		await expect(news(page).getByRole('heading', { name: 'Novedades' })).toBeVisible();
 		await expect(news(page).locator('summary')).toContainText('Minimizar');
+		await expect(news(page).locator('summary')).toContainText('6 agregados entre el 11 y el 14 dic');
 		const groups = news(page).locator('[data-news-group]');
 		await expect(groups).toHaveCount(2);
 		await expect(groups.nth(0)).toContainText('Lunes · 14 dic 2026');
@@ -644,6 +645,7 @@ test.describe('franja de novedades', () => {
 		await page.goto('/en');
 		await expect(news(page).getByRole('heading', { name: "What's new" })).toBeVisible();
 		await expect(news(page).locator('[data-news-group]').first()).toContainText('Monday · Dec 14, 2026');
+		await expect(news(page).locator('summary')).toContainText('6 added Dec 11–14');
 	});
 
 	test('minimizada sigue cerrada al recargar y resume los nombres', async ({ page }) => {

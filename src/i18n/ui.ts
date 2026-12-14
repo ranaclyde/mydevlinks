@@ -1,5 +1,6 @@
 import type { PRICING } from '../lib/details';
 import type { CATEGORIES, GALLERY_TAGS, STATUSES } from '../lib/links';
+import { formatDay, formatRange, rangeParts } from '../lib/news';
 
 /** Idiomas del sitio, en el mismo orden que `i18n.locales` de astro.config.mjs. */
 export const LOCALES = ['es', 'en'] as const;
@@ -186,9 +187,14 @@ const es = {
 	addedOn: (date: string) => `Agregado el ${date}`,
 	addedAt: 'Agregado',
 	news: 'Novedades',
-	newsSummary: (count: number, from: string, to: string) =>
-		`${count} ${count === 1 ? 'agregado' : 'agregados'} entre el ${from} y el ${to}`,
-	newsSummaryOn: (count: number, date: string) => `${count} ${count === 1 ? 'agregado' : 'agregados'} el ${date}`,
+	/** `from` y `to` en `YYYY-MM-DD`: "6 agregados entre el 11 y el 14 dic". */
+	newsSummary: (count: number, from: string, to: string) => {
+		const [start, end] = rangeParts(from, to, 'es');
+		return `${count} ${count === 1 ? 'agregado' : 'agregados'} entre el ${start} y el ${end}`;
+	},
+	/** `date` en `YYYY-MM-DD`: "3 agregados el 14 dic". */
+	newsSummaryOn: (count: number, date: string) =>
+		`${count} ${count === 1 ? 'agregado' : 'agregados'} el ${formatDay(date, 'es')}`,
 	newsMore: (names: string[], rest: number) =>
 		rest > 0
 			? `${names.join(', ')} y ${rest} más`
@@ -360,8 +366,8 @@ const en: Dictionary = {
 	addedOn: (date: string) => `Added ${date}`,
 	addedAt: 'Added',
 	news: "What's new",
-	newsSummary: (count, from, to) => `${count} added between ${from} and ${to}`,
-	newsSummaryOn: (count, date) => `${count} added on ${date}`,
+	newsSummary: (count, from, to) => `${count} added ${formatRange(from, to, 'en')}`,
+	newsSummaryOn: (count, date) => `${count} added on ${formatDay(date, 'en')}`,
 	newsMore: (names, rest) =>
 		rest > 0
 			? `${names.join(', ')} and ${rest} more`

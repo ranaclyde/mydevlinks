@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Link } from '../src/lib/links';
-import { ageInDays, isNew, latestBatch, sortByRecent, todayLocal } from '../src/lib/news';
+import { ageInDays, formatDay, formatRange, isNew, latestBatch, rangeParts, sortByRecent, todayLocal } from '../src/lib/news';
 
 function link(name: string, addedAt: string): Link {
 	return { name, addedAt } as Link;
@@ -58,5 +58,32 @@ describe('sortByRecent', () => {
 describe('todayLocal', () => {
 	it('usa la fecha local y no la UTC', () => {
 		expect(todayLocal(new Date(2026, 11, 14, 23, 30))).toBe('2026-12-14');
+	});
+});
+
+describe('fechas cortas de la franja', () => {
+	it('un mismo mes y año nombra el mes una sola vez', () => {
+		expect(formatRange('2026-12-11', '2026-12-14', 'es')).toBe('11 y 14 dic');
+		expect(formatRange('2026-12-11', '2026-12-14', 'en')).toBe('Dec 11–14');
+	});
+
+	it('meses distintos del mismo año van sin año', () => {
+		expect(formatRange('2026-11-28', '2026-12-03', 'es')).toBe('28 nov y 3 dic');
+		expect(formatRange('2026-11-28', '2026-12-03', 'en')).toBe('Nov 28 – Dec 3');
+	});
+
+	it('años distintos llevan las fechas completas', () => {
+		expect(formatRange('2026-12-30', '2027-01-02', 'es')).toBe('30 dic 2026 y 2 ene 2027');
+		expect(formatRange('2026-12-30', '2027-01-02', 'en')).toBe('Dec 30, 2026 – Jan 2, 2027');
+	});
+
+	it('las partes sirven para "entre el … y el …"', () => {
+		expect(rangeParts('2026-12-11', '2026-12-14', 'es')).toEqual(['11', '14 dic']);
+		expect(rangeParts('2026-11-28', '2026-12-03', 'es')).toEqual(['28 nov', '3 dic']);
+	});
+
+	it('una sola fecha va sin año', () => {
+		expect(formatDay('2026-12-14', 'es')).toBe('14 dic');
+		expect(formatDay('2026-12-14', 'en')).toBe('Dec 14');
 	});
 });

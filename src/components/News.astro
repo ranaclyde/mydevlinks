@@ -31,9 +31,7 @@ function groupLabel(date: string): string {
 }
 
 const summary =
-	latest === oldest
-		? t.newsSummaryOn(batch.length, format(latest))
-		: t.newsSummary(batch.length, format(oldest), format(latest));
+	latest === oldest ? t.newsSummaryOn(batch.length, latest) : t.newsSummary(batch.length, oldest, latest);
 const SHOWN_NAMES = 3;
 const names = t.newsMore(
 	batch.slice(0, SHOWN_NAMES).map((link) => link.name),
@@ -70,7 +68,7 @@ const initialOf = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
 							<h3 class="text-muted border-line border-b border-dashed pb-1.5 font-mono text-[11px] font-medium tracking-[.06em] uppercase">
 								<time datetime={group.date}>{groupLabel(group.date)}</time>
 							</h3>
-							<ul class="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(220px,100%),1fr))] gap-2 p-0">
+							<ul class="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] gap-2 p-0">
 								{group.links.map((link) => {
 									const pricing = pricingById.get(link.id);
 									return (
@@ -100,7 +98,7 @@ const initialOf = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
 													)}
 												</span>
 												<span class="flex min-w-0 flex-1 flex-col">
-													<span class="news-name truncate text-sm leading-snug font-semibold">{link.name}</span>
+													<span class="news-name line-clamp-2 text-sm leading-snug font-semibold wrap-anywhere">{link.name}</span>
 													<span class="text-muted truncate font-mono text-[11px]">{t.categories[link.category]}</span>
 												</span>
 												{pricing && (

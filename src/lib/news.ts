@@ -56,3 +56,35 @@ export function todayLocal(now = new Date()): string {
 	const pad = (value: number) => String(value).padStart(2, '0');
 	return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
+
+function format(date: string, locale: string, options: Intl.DateTimeFormatOptions): string {
+	const formatter = new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
+	return formatter.format(new Date(`${date}T00:00:00Z`)).replace(/\./g, '');
+}
+
+/** Día y mes, sin año: "14 dic" / "Dec 14". */
+export function formatDay(date: string, locale: string): string {
+	return format(date, locale, { day: 'numeric', month: 'short' });
+}
+
+/**
+ * Las dos puntas de un rango, tan cortas como se pueda: el mes una sola vez si coincide
+ * ("11", "14 dic"), sin año si es el mismo y con fecha completa si cambia de año.
+ */
+export function rangeParts(from: string, to: string, locale: string): [string, string] {
+	if (from.slice(0, 4) !== to.slice(0, 4)) {
+		const full: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' };
+		return [format(from, locale, full), format(to, locale, full)];
+	}
+	if (from.slice(0, 7) !== to.slice(0, 7)) return [formatDay(from, locale), formatDay(to, locale)];
+	// Mismo mes: el mes va con la punta que lo lleva en cada idioma ("11 y 14 dic", "Dec 11–14").
+	const day = (date: string) => format(date, locale, { day: 'numeric' });
+	return locale.startsWith('en') ? [formatDay(from, locale), day(to)] : [day(from), formatDay(to, locale)];
+}
+
+/** Rango corto de fechas: "11 y 14 dic", "Dec 11–14", "Nov 28 – Dec 3". */
+export function formatRange(from: string, to: string, locale: string): string {
+	const [start, end] = rangeParts(from, to, locale);
+	if (!locale.startsWith('en')) return `${start} y ${end}`;
+	return from.slice(0, 7) === to.slice(0, 7) ? `${start}–${end}` : `${start} – ${end}`;
+}
