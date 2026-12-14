@@ -1,5 +1,6 @@
 ---
 import { LOCALE_NAME, LOCALES, localizePath, toLocale, useTranslations } from '../i18n/ui';
+import { feedPath } from '../lib/feed';
 import Flag from './Flag.astro';
 import Logo from './Logo.astro';
 
@@ -70,6 +71,10 @@ const check = 'invisible shrink-0 group-aria-[current]/option:visible group-aria
 		<span class="text-muted font-mono text-xs max-md:hidden">{total} {t.links(total)}</span>
 	</div>
 	<div class="flex items-center gap-2">
+		<a href={feedPath(locale)} class={`${trigger} font-mono text-xs no-underline`} aria-label={t.rssLabel} type="application/rss+xml">
+			<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 2.5a10.5 10.5 0 0 1 10.5 10.5M3 7a6 6 0 0 1 6 6"/><circle cx="3.6" cy="12.4" r="1.4" fill="currentColor" stroke="none"/></svg>
+			<span class="max-md:hidden" aria-hidden="true">RSS</span>
+		</a>
 		<details class="group/menu relative" data-menu>
 			<summary class={trigger} aria-label={`${t.language}: ${LOCALE_NAME[locale]}`}>
 				<Flag lang={locale} />

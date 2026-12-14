@@ -69,6 +69,17 @@ test.describe('SEO', () => {
 		}
 	});
 
+	test('el feed RSS responde con ítems y el inicio lo anuncia', async ({ page, request }) => {
+		const response = await request.get('/rss.xml');
+		expect(response.status()).toBe(200);
+		expect(await response.text()).toContain('<item>');
+		const english = await request.get('/en/rss.xml');
+		expect(english.status()).toBe(200);
+		await page.goto('/');
+		await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute('href', '/rss.xml');
+		await expect(page.getByRole('link', { name: 'Suscribirse por RSS' })).toHaveAttribute('href', '/rss.xml');
+	});
+
 	test('robots.txt apunta al sitemap', async ({ request }) => {
 		const body = await (await request.get('/robots.txt')).text();
 		expect(body).toMatch(/^Sitemap: https?:\/\/.+\/sitemap\.xml$/m);

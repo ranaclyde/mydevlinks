@@ -1,11 +1,7 @@
 import type { APIRoute } from 'astro';
 import { DEFAULT_LOCALE, LOCALES, localizePath } from '../i18n/ui';
 import { categoryLastmod, directoryTranslated, loadCatalog } from '../lib/catalog';
-import { absoluteUrl, categoryPath, linkPath } from '../lib/seo';
-
-function escapeXml(value: string): string {
-	return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
+import { absoluteUrl, categoryPath, escapeXml, linkPath } from '../lib/seo';
 
 /**
  * Cada página en español y, si tiene todos sus textos en inglés, también su versión en

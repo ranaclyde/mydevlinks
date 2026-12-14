@@ -187,6 +187,8 @@ const es = {
 	addedOn: (date: string) => `Agregado el ${date}`,
 	addedAt: 'Agregado',
 	news: 'Novedades',
+	newsFeedTitle: 'Novedades',
+	rssLabel: 'Suscribirse por RSS',
 	/** `from` y `to` en `YYYY-MM-DD`: "6 agregados entre el 11 y el 14 dic". */
 	newsSummary: (count: number, from: string, to: string) => {
 		const [start, end] = rangeParts(from, to, 'es');
@@ -366,6 +368,8 @@ const en: Dictionary = {
 	addedOn: (date: string) => `Added ${date}`,
 	addedAt: 'Added',
 	news: "What's new",
+	newsFeedTitle: "What's new",
+	rssLabel: 'Subscribe via RSS',
 	newsSummary: (count, from, to) => `${count} added ${formatRange(from, to, 'en')}`,
 	newsSummaryOn: (count, date) => `${count} added on ${formatDay(date, 'en')}`,
 	newsMore: (names, rest) =>
