@@ -598,6 +598,8 @@ test.describe('novedades', () => {
 		await expect(stamp).toBeVisible();
 		await expect(stamp).toContainText('Nuevo');
 		await expect(stamp).toHaveAttribute('title', 'Agregado el 14 dic 2026');
+		// Lucide se agregó el 3 dic: con el reloj en el 14 dic sigue dentro de los 14 días, sin importar la fecha del build.
+		await expect(page.locator('[data-card][data-name="Lucide"] [data-new-stamp]')).toBeVisible();
 
 		// 27 días después ninguna ficha conserva el sello, aunque el build lo haya pintado.
 		await page.clock.setFixedTime(new Date('2027-01-10T12:00:00'));
