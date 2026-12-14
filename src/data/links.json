@@ -44,7 +44,7 @@
 		"tech": [
 			"Figma"
 		],
-		"status": "active",
+		"status": "down",
 		"verified": true,
 		"private": false,
 		"logo": "/logos/storyset-com.svg"
@@ -2310,7 +2310,7 @@
 		"category": "developer-tools",
 		"tech": [],
 		"logo": "/logos/headlessx-saify-me.svg",
-		"status": "active",
+		"status": "down",
 		"verified": true,
 		"private": false
 	},
